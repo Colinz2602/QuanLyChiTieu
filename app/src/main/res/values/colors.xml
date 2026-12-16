@@ -2,4 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primary">#1E88E5</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="thu">#2E7D32</color>          <!-- khoản thu: xanh lá -->
+    <color name="chi">#C62828</color>          <!-- khoản chi: đỏ -->
+    <color name="canh_bao">#F9A825</color>     <!-- 80% - 100% ngân sách -->
+    <color name="an_toan">#43A047</color>      <!-- dưới 80% -->
+    <color name="vuot_muc">#D32F2F</color>     <!-- vượt 100% -->
+    <color name="nen">#F5F5F5</color>
+    <color name="chu_phu">#757575</color>
 </resources>
