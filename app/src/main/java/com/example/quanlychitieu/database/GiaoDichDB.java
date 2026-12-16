@@ -1,0 +1,54 @@
+package com.example.quanlychitieu.database;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+
+import com.example.quanlychitieu.model.GiaoDich;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class GiaoDichDB {
+    private final DatabaseHelper helper;
+
+    public GiaoDichDB(Context context) {
+        this.helper = DatabaseHelper.getInstance(context);
+    }
+
+    public long insert(GiaoDich gd) {
+        SQLiteDatabase db = helper.getWritableDatabase();
+        ContentValues v = new ContentValues();
+        v.put(DatabaseHelper.GD_SOTIEN, gd.getSoTien());
+        v.put(DatabaseHelper.GD_NGAY, gd.getNgay());
+        v.put(DatabaseHelper.GD_GHICHU, gd.getGhiChu());
+        v.put(DatabaseHelper.GD_DANHMUC_ID, gd.getDanhMucId());
+        return db.insert(DatabaseHelper.T_GIAODICH, null, v);
+    }
+
+    public List<GiaoDich> getByThang(int thang, int nam) {
+        List<GiaoDich> ds = new ArrayList<>();
+        SQLiteDatabase db = helper.getReadableDatabase();
+        String sql =
+                "SELECT g.id, g.so_tien, g.ngay, g.ghi_chu, g.danh_muc_id, " +
+                        "       d.ten AS ten_dm, d.bieu_tuong AS icon_dm, d.loai AS loai_dm " +
+                        "FROM GiaoDich g JOIN DanhMuc d ON g.danh_muc_id = d.id " +
+                        "WHERE strftime('%m', g.ngay) = ? AND strftime('%Y', g.ngay) = ? " +
+                        "ORDER BY g.ngay DESC, g.id DESC";
+        String[] args = { String.format("%02d", thang), String.valueOf(nam) };
+
+        try (Cursor c = db.rawQuery(sql, args)) {
+            while (c.moveToNext()) {
+                GiaoDich gd = new GiaoDich(
+                        c.getInt(0), c.getLong(1), c.getString(2),
+                        c.getString(3), c.getInt(4));
+                gd.setTenDanhMuc(c.getString(5));
+                gd.setBieuTuongDanhMuc(c.getString(6));
+                gd.setLoai(c.getInt(7));
+                ds.add(gd);
+            }
+        }
+        return ds;
+    }
+}

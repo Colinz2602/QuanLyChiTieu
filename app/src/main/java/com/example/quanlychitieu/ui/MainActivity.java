@@ -1,12 +1,21 @@
-package com.example.quanlychitieu;
+package com.example.quanlychitieu.ui;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.example.quanlychitieu.R;
+import com.example.quanlychitieu.database.DanhMucDB;
+import com.example.quanlychitieu.database.GiaoDichDB;
+import com.example.quanlychitieu.model.DanhMuc;
+import com.example.quanlychitieu.model.GiaoDich;
+
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
