@@ -33,4 +33,16 @@
     <string name="xac_nhan_xoa_danh_muc">Bạn có chắc chắn muốn xóa danh mục \"%1$s\"? Ngân sách gắn với danh mục này (nếu có) cũng sẽ bị xóa.</string>
     <string name="them_giao_dich">Thêm giao dịch</string>
     <string name="giao_dich_trong">Chưa có giao dịch nào</string>
+    <string name="sua_giao_dich">Sửa giao dịch</string>
+    <string name="loai_giao_dich">Loại giao dịch</string>
+    <string name="so_tien">Số tiền (VNĐ)</string>
+    <string name="chon_danh_muc">Chọn danh mục</string>
+    <string name="ngay_giao_dich">Ngày giao dịch</string>
+    <string name="chon_ngay">Chọn ngày</string>
+    <string name="ghi_chu">Ghi chú</string>
+    <string name="loi_chua_chon_danh_muc">Vui lòng chọn danh mục</string>
+    <string name="loi_khong_co_danh_muc">Chưa có danh mục phù hợp</string>
+    <string name="loi_luu_giao_dich">Không thể lưu giao dịch</string>
+    <string name="them_giao_dich_thanh_cong">Thêm giao dịch thành công</string>
+    <string name="loi_so_tien_khong_hop_le">Số tiền không hợp lệ hoặc vượt quá giới hạn cho phép</string>
 </resources>

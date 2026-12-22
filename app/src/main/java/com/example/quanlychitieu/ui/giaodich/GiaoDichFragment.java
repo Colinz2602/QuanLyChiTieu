@@ -16,7 +16,9 @@ import com.example.quanlychitieu.database.GiaoDichDB;
 import com.example.quanlychitieu.model.GiaoDich;
 
 import java.util.List;
+import android.content.Intent;
 
+import com.google.android.material.button.MaterialButton;
 public class GiaoDichFragment extends Fragment {
 
     private RecyclerView rvGiaoDich;
@@ -44,6 +46,8 @@ public class GiaoDichFragment extends Fragment {
         khoiTaoDatabase();
 
         khoiTaoRecyclerView();
+
+        khoiTaoSuKien(view);
     }
 
     @Override
@@ -121,5 +125,24 @@ public class GiaoDichFragment extends Fragment {
         giaoDichDB = null;
 
         super.onDestroyView();
+    }
+    private void khoiTaoSuKien(View view) {
+
+        MaterialButton btnThemGiaoDich =
+                view.findViewById(R.id.btnThemGiaoDich);
+
+        // Kích hoạt nút Thêm giao dịch
+        btnThemGiaoDich.setEnabled(true);
+
+        // Mở Activity thêm giao dịch
+        btnThemGiaoDich.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    ThemSuaGiaoDichActivity.class
+            );
+
+            startActivity(intent);
+        });
     }
 }
