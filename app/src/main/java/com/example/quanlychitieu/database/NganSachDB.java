@@ -29,20 +29,100 @@ public class NganSachDB {
     }
 
     // Đặt ngân sách: chưa có thì thêm, có rồi thì cập nhật hạn mức (không tạo dòng trùng)
-    public void datNganSach(NganSach ns) {
-        NganSach cu = getByThang(ns.getThang(), ns.getNam(), ns.getDanhMucId());
+    // Đặt hoặc cập nhật ngân sách
+    public boolean datNganSach(NganSach ns) {
+
+        if (ns == null
+                || ns.getHanMuc() <= 0
+                || ns.getThang() < 1
+                || ns.getThang() > 12
+                || ns.getNam() <= 0) {
+
+            return false;
+        }
+
         SQLiteDatabase db = helper.getWritableDatabase();
-        ContentValues v = new ContentValues();
-        v.put(DatabaseHelper.NS_HANMUC, ns.getHanMuc());
-        if (cu != null) {
-            db.update(DatabaseHelper.T_NGANSACH, v,
-                    DatabaseHelper.NS_ID + " = ?", new String[]{String.valueOf(cu.getId())});
-        } else {
-            v.put(DatabaseHelper.NS_THANG, ns.getThang());
-            v.put(DatabaseHelper.NS_NAM, ns.getNam());
-            if (ns.getDanhMucId() == null) v.putNull(DatabaseHelper.NS_DANHMUC_ID);
-            else v.put(DatabaseHelper.NS_DANHMUC_ID, ns.getDanhMucId());
-            db.insert(DatabaseHelper.T_NGANSACH, null, v);
+
+        db.beginTransaction();
+
+        try {
+
+            // Tìm ngân sách đã tồn tại
+            NganSach cu = getByThang(
+                    ns.getThang(),
+                    ns.getNam(),
+                    ns.getDanhMucId()
+            );
+
+            ContentValues v = new ContentValues();
+
+            v.put(
+                    DatabaseHelper.NS_HANMUC,
+                    ns.getHanMuc()
+            );
+
+            boolean thanhCong;
+
+            if (cu != null) {
+
+                // Cập nhật hạn mức ngân sách hiện tại
+                int ketQua = db.update(
+                        DatabaseHelper.T_NGANSACH,
+                        v,
+                        DatabaseHelper.NS_ID + " = ?",
+                        new String[]{
+                                String.valueOf(cu.getId())
+                        }
+                );
+
+                thanhCong = ketQua > 0;
+
+            } else {
+
+                // Tạo ngân sách mới
+                v.put(
+                        DatabaseHelper.NS_THANG,
+                        ns.getThang()
+                );
+
+                v.put(
+                        DatabaseHelper.NS_NAM,
+                        ns.getNam()
+                );
+
+                if (ns.getDanhMucId() == null) {
+
+                    v.putNull(
+                            DatabaseHelper.NS_DANHMUC_ID
+                    );
+
+                } else {
+
+                    v.put(
+                            DatabaseHelper.NS_DANHMUC_ID,
+                            ns.getDanhMucId()
+                    );
+                }
+
+                long ketQua = db.insert(
+                        DatabaseHelper.T_NGANSACH,
+                        null,
+                        v
+                );
+
+                thanhCong = ketQua != -1;
+            }
+
+            if (thanhCong) {
+
+                db.setTransactionSuccessful();
+            }
+
+            return thanhCong;
+
+        } finally {
+
+            db.endTransaction();
         }
     }
 

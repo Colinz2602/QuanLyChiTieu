@@ -51,4 +51,14 @@
     <string name="xac_nhan_xoa_giao_dich">Bạn có chắc chắn muốn xóa giao dịch \"%1$s\" có số tiền %2$s, ngày %3$s không?</string>
     <string name="xoa_giao_dich_thanh_cong">Xóa giao dịch thành công</string>
     <string name="loi_xoa_giao_dich">Không thể xóa giao dịch</string>
+    <string name="ngan_sach_thang">Tháng</string>
+    <string name="ngan_sach_nam">Năm</string>
+    <string name="ngan_sach_hien_tai">Hạn mức ngân sách</string>
+    <string name="chua_dat_ngan_sach">Chưa đặt ngân sách</string>
+    <string name="nhap_han_muc">Hạn mức mới (VNĐ)</string>
+    <string name="luu_ngan_sach">Lưu ngân sách</string>
+    <string name="loi_han_muc">Vui lòng nhập hạn mức lớn hơn 0</string>
+    <string name="loi_luu_ngan_sach">Không thể lưu ngân sách</string>
+    <string name="luu_ngan_sach_thanh_cong">Lưu ngân sách thành công</string>
+    <string name="loi_tai_ngan_sach">Không thể tải ngân sách</string>
 </resources>
