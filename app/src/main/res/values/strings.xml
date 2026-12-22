@@ -15,4 +15,6 @@
     <string name="loi_danh_muc_dang_dung">Không thể xóa: danh mục này đang có giao dịch</string>
     <string name="canh_bao_80">Bạn đã dùng hơn 80% ngân sách tháng này</string>
     <string name="canh_bao_vuot">Bạn đã vượt ngân sách tháng này!</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
