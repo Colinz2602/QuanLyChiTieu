@@ -59,6 +59,16 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
     private GiaoDichDB giaoDichDB;
 
+    public static final String EXTRA_GIAO_DICH_ID = "giao_dich_id";
+
+    private static final String KEY_LOAI_GIAO_DICH = "loai_giao_dich";
+
+    private static final String KEY_DANH_MUC_ID = "danh_muc_id";
+
+    private int giaoDichId = -1;
+
+    private boolean dangSua = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -95,11 +105,58 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
         khoiTaoDatabase();
 
-        khoiTaoSuKien();
+// Xác định chế độ Thêm hoặc Sửa
+        dangSua = getIntent().hasExtra(EXTRA_GIAO_DICH_ID);
 
-        taiDanhMucTheoLoai();
+        giaoDichId = getIntent().getIntExtra(
+                EXTRA_GIAO_DICH_ID,
+                -1
+        );
 
+// Khởi tạo ngày giao dịch
         khoiTaoNgay(savedInstanceState);
+
+// Tải giao dịch nếu đang ở chế độ Sửa
+        if (dangSua) {
+
+            boolean thanhCong = taiGiaoDichCanSua(
+                    savedInstanceState == null
+            );
+
+            if (!thanhCong) {
+                return;
+            }
+        }
+
+// Khôi phục lựa chọn khi Activity được tạo lại
+        if (savedInstanceState != null) {
+
+            int loai = savedInstanceState.getInt(
+                    KEY_LOAI_GIAO_DICH,
+                    DanhMuc.LOAI_CHI
+            );
+
+            rgLoaiGiaoDich.check(
+                    loai == DanhMuc.LOAI_THU
+                            ? R.id.rbGiaoDichThu
+                            : R.id.rbGiaoDichChi
+            );
+
+            taiDanhMucTheoLoai();
+
+            chonDanhMucTheoId(
+                    savedInstanceState.getInt(
+                            KEY_DANH_MUC_ID,
+                            -1
+                    )
+            );
+
+        } else if (!dangSua) {
+
+            taiDanhMucTheoLoai();
+        }
+
+        khoiTaoSuKien();
     }
 
     // Ánh xạ các thành phần giao diện
@@ -291,9 +348,26 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
             @NonNull Bundle outState
     ) {
 
+        // Lưu ngày giao dịch
         outState.putString(
                 KEY_NGAY_GIAO_DICH,
                 ngayGiaoDich
+        );
+
+        // Lưu loại Thu/Chi đang chọn
+        outState.putInt(
+                KEY_LOAI_GIAO_DICH,
+                layLoaiGiaoDich()
+        );
+
+        // Lưu ID danh mục đang chọn
+        DanhMuc danhMuc = layDanhMucDaChon();
+
+        outState.putInt(
+                KEY_DANH_MUC_ID,
+                danhMuc != null
+                        ? danhMuc.getId()
+                        : -1
         );
 
         super.onSaveInstanceState(outState);
@@ -375,7 +449,7 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
         // Tạo đối tượng giao dịch mới
         GiaoDich giaoDich = new GiaoDich(
-                0,
+                dangSua ? giaoDichId : 0,
                 soTien,
                 ngayGiaoDich,
                 ghiChu.isEmpty() ? null : ghiChu,
@@ -385,23 +459,35 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
         // Ngăn nhấn Lưu nhiều lần
         btnLuuGiaoDich.setEnabled(false);
 
-        long ketQua;
+        boolean thanhCong;
 
         try {
 
-            // Lưu giao dịch vào SQLite
-            ketQua = giaoDichDB.insert(giaoDich);
+            if (dangSua) {
+
+                // Cập nhật giao dịch đã tồn tại
+                thanhCong =
+                        giaoDichDB.update(giaoDich) > 0;
+
+            } else {
+
+                // Thêm giao dịch mới
+                thanhCong =
+                        giaoDichDB.insert(giaoDich) != -1;
+            }
 
         } catch (SQLiteException e) {
 
-            ketQua = -1;
+            thanhCong = false;
         }
 
-        if (ketQua == -1) {
+        if (!thanhCong) {
 
             Toast.makeText(
                     this,
-                    R.string.loi_luu_giao_dich,
+                    dangSua
+                            ? R.string.sua_giao_dich_thanh_cong
+                            : R.string.them_giao_dich_thanh_cong,
                     Toast.LENGTH_SHORT
             ).show();
 
@@ -423,5 +509,101 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
         // Đóng Activity
         finish();
+    }
+
+    private boolean taiGiaoDichCanSua(boolean napDuLieu) {
+
+        GiaoDich giaoDich;
+
+        try {
+
+            giaoDich = giaoDichDB.getById(giaoDichId);
+
+        } catch (SQLiteException e) {
+
+            giaoDich = null;
+        }
+
+        // Xử lý giao dịch không tồn tại
+        if (giaoDich == null) {
+
+            Toast.makeText(
+                    this,
+                    R.string.loi_khong_tim_thay_giao_dich,
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            finish();
+
+            return false;
+        }
+
+        // Thay đổi tiêu đề sang chế độ Sửa
+        tvTieuDeGiaoDichForm.setText(
+                R.string.sua_giao_dich
+        );
+
+        // Không ghi đè dữ liệu đang nhập khi xoay màn hình
+        if (!napDuLieu) {
+            return true;
+        }
+
+        // Hiển thị số tiền cũ
+        etSoTienGiaoDich.setText(
+                String.valueOf(giaoDich.getSoTien())
+        );
+
+        // Hiển thị ghi chú cũ
+        etGhiChuGiaoDich.setText(
+                giaoDich.getGhiChu()
+        );
+
+        // Hiển thị ngày giao dịch cũ
+        ngayGiaoDich = giaoDich.getNgay();
+
+        capNhatNgayHienThi();
+
+        // Chọn loại Thu hoặc Chi
+        if (giaoDich.getLoai() == DanhMuc.LOAI_THU) {
+
+            rgLoaiGiaoDich.check(R.id.rbGiaoDichThu);
+
+        } else {
+
+            rgLoaiGiaoDich.check(R.id.rbGiaoDichChi);
+        }
+
+        // Tải danh mục theo loại giao dịch
+        taiDanhMucTheoLoai();
+
+        // Chọn danh mục cũ trong Spinner
+        chonDanhMucTheoId(
+                giaoDich.getDanhMucId()
+        );
+
+        return true;
+    }
+
+    private void chonDanhMucTheoId(int danhMucId) {
+
+        for (int i = 0;
+             i < spDanhMucGiaoDich.getCount();
+             i++) {
+
+            Object item =
+                    spDanhMucGiaoDich.getItemAtPosition(i);
+
+            if (item instanceof DanhMuc) {
+
+                DanhMuc danhMuc = (DanhMuc) item;
+
+                if (danhMuc.getId() == danhMucId) {
+
+                    spDanhMucGiaoDich.setSelection(i);
+
+                    return;
+                }
+            }
+        }
     }
 }

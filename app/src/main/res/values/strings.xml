@@ -45,4 +45,10 @@
     <string name="loi_luu_giao_dich">Không thể lưu giao dịch</string>
     <string name="them_giao_dich_thanh_cong">Thêm giao dịch thành công</string>
     <string name="loi_so_tien_khong_hop_le">Số tiền không hợp lệ hoặc vượt quá giới hạn cho phép</string>
+    <string name="sua_giao_dich_thanh_cong">Sửa giao dịch thành công</string>
+    <string name="loi_khong_tim_thay_giao_dich">Không tìm thấy hoặc không thể tải giao dịch</string>
+    <string name="xoa_giao_dich">Xóa giao dịch</string>
+    <string name="xac_nhan_xoa_giao_dich">Bạn có chắc chắn muốn xóa giao dịch \"%1$s\" có số tiền %2$s, ngày %3$s không?</string>
+    <string name="xoa_giao_dich_thanh_cong">Xóa giao dịch thành công</string>
+    <string name="loi_xoa_giao_dich">Không thể xóa giao dịch</string>
 </resources>

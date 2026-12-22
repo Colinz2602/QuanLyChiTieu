@@ -24,7 +24,22 @@ public class GiaoDichAdapter
 
     private final List<GiaoDich> danhSach = new ArrayList<>();
 
+    private final OnGiaoDichActionListener listener;
+
+    // Interface xử lý sự kiện Sửa và Xóa
+    public interface OnGiaoDichActionListener {
+
+        void onSua(GiaoDich giaoDich);
+
+        void onXoa(GiaoDich giaoDich);
+    }
+
     public GiaoDichAdapter() {
+        this(null);
+    }
+
+    public GiaoDichAdapter(OnGiaoDichActionListener listener) {
+        this.listener = listener;
     }
 
     // Cập nhật danh sách giao dịch
@@ -140,10 +155,40 @@ public class GiaoDichAdapter
             );
         }
 
-        // Chưa kích hoạt Sửa/Xóa
-        holder.btnSuaGiaoDich.setEnabled(false);
+        // Kích hoạt nút khi Fragment cung cấp listener
+        holder.btnSuaGiaoDich.setEnabled(listener != null);
 
-        holder.btnXoaGiaoDich.setEnabled(false);
+        holder.btnXoaGiaoDich.setEnabled(listener != null);
+
+// Sự kiện Sửa giao dịch
+        holder.btnSuaGiaoDich.setOnClickListener(v -> {
+
+            int currentPosition =
+                    holder.getBindingAdapterPosition();
+
+            if (listener != null
+                    && currentPosition != RecyclerView.NO_POSITION) {
+
+                listener.onSua(
+                        danhSach.get(currentPosition)
+                );
+            }
+        });
+
+// Sự kiện Xóa giao dịch
+        holder.btnXoaGiaoDich.setOnClickListener(v -> {
+
+            int currentPosition =
+                    holder.getBindingAdapterPosition();
+
+            if (listener != null
+                    && currentPosition != RecyclerView.NO_POSITION) {
+
+                listener.onXoa(
+                        danhSach.get(currentPosition)
+                );
+            }
+        });
     }
 
     @Override

@@ -19,6 +19,15 @@ import java.util.List;
 import android.content.Intent;
 
 import com.google.android.material.button.MaterialButton;
+import android.database.sqlite.SQLiteException;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import com.example.quanlychitieu.utils.MoneyUtils;
+import com.example.quanlychitieu.utils.DateUtils;
 public class GiaoDichFragment extends Fragment {
 
     private RecyclerView rvGiaoDich;
@@ -28,6 +37,8 @@ public class GiaoDichFragment extends Fragment {
     private GiaoDichAdapter giaoDichAdapter;
 
     private GiaoDichDB giaoDichDB;
+
+    private AlertDialog dialogXoaGiaoDich;
 
     public GiaoDichFragment() {
         super(R.layout.fragment_giao_dich);
@@ -75,7 +86,22 @@ public class GiaoDichFragment extends Fragment {
 
     private void khoiTaoRecyclerView() {
 
-        giaoDichAdapter = new GiaoDichAdapter();
+        giaoDichAdapter = new GiaoDichAdapter(
+                new GiaoDichAdapter.OnGiaoDichActionListener() {
+
+                    @Override
+                    public void onSua(GiaoDich giaoDich) {
+
+                        moManHinhSuaGiaoDich(giaoDich);
+                    }
+
+                    @Override
+                    public void onXoa(GiaoDich giaoDich) {
+
+                        hienThiDialogXoaGiaoDich(giaoDich);
+                    }
+                }
+        );
 
         rvGiaoDich.setLayoutManager(
                 new LinearLayoutManager(requireContext())
@@ -112,7 +138,17 @@ public class GiaoDichFragment extends Fragment {
     @Override
     public void onDestroyView() {
 
+        // Đóng Dialog khi Fragment bị hủy giao diện
+        if (dialogXoaGiaoDich != null) {
+
+            dialogXoaGiaoDich.dismiss();
+
+            dialogXoaGiaoDich = null;
+        }
+
+        // Giải phóng Adapter
         if (rvGiaoDich != null) {
+
             rvGiaoDich.setAdapter(null);
         }
 
@@ -144,5 +180,106 @@ public class GiaoDichFragment extends Fragment {
 
             startActivity(intent);
         });
+    }
+    private void moManHinhSuaGiaoDich(GiaoDich giaoDich) {
+
+        Intent intent = new Intent(
+                requireContext(),
+                ThemSuaGiaoDichActivity.class
+        );
+
+        // Truyền ID giao dịch cần sửa
+        intent.putExtra(
+                ThemSuaGiaoDichActivity.EXTRA_GIAO_DICH_ID,
+                giaoDich.getId()
+        );
+
+        startActivity(intent);
+    }
+
+    private void hienThiDialogXoaGiaoDich(
+            GiaoDich giaoDich
+    ) {
+
+        AlertDialog dialog =
+                new MaterialAlertDialogBuilder(requireContext())
+
+                        .setTitle(R.string.xoa_giao_dich)
+
+                        .setMessage(
+                                getString(
+                                        R.string.xac_nhan_xoa_giao_dich,
+                                        giaoDich.getTenDanhMuc(),
+                                        MoneyUtils.dinhDang(
+                                                giaoDich.getSoTien()
+                                        ),
+                                        DateUtils.dinhDangHienThi(
+                                                giaoDich.getNgay()
+                                        )
+                                )
+                        )
+
+                        .setNegativeButton(
+                                R.string.huy,
+                                null
+                        )
+
+                        .setPositiveButton(
+                                R.string.xoa,
+                                (d, which) -> xoaGiaoDich(giaoDich)
+                        )
+
+                        .create();
+
+        dialogXoaGiaoDich = dialog;
+
+        dialog.setOnDismissListener(d -> {
+
+            if (dialogXoaGiaoDich == dialog) {
+
+                dialogXoaGiaoDich = null;
+            }
+        });
+
+        dialog.show();
+    }
+
+    private void xoaGiaoDich(GiaoDich giaoDich) {
+
+        int ketQua;
+
+        try {
+
+            // Xóa giao dịch theo ID
+            ketQua = giaoDichDB.delete(
+                    giaoDich.getId()
+            );
+
+        } catch (SQLiteException e) {
+
+            ketQua = -1;
+        }
+
+        if (ketQua > 0) {
+
+            // Thông báo xóa thành công
+            Toast.makeText(
+                    requireContext(),
+                    R.string.xoa_giao_dich_thanh_cong,
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            // Cập nhật danh sách giao dịch
+            taiDanhSachGiaoDich();
+
+        } else {
+
+            // Thông báo xóa thất bại
+            Toast.makeText(
+                    requireContext(),
+                    R.string.loi_xoa_giao_dich,
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
     }
 }
