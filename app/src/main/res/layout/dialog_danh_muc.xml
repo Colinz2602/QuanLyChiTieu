@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Nhập tên danh mục -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/ten_danh_muc">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTenDanhMuc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Nhập biểu tượng danh mục -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/bieu_tuong_danh_muc">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etBieuTuongDanhMuc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:maxLines="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Tiêu đề chọn loại danh mục -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/loai_danh_muc"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- Chọn danh mục Thu hoặc Chi -->
+        <RadioGroup
+            android:id="@+id/rgLoaiDialog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:checkedButton="@+id/rbDialogChi">
+
+            <RadioButton
+                android:id="@+id/rbDialogThu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/loai_thu"
+                android:textColor="@color/thu" />
+
+            <RadioButton
+                android:id="@+id/rbDialogChi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/loai_chi"
+                android:textColor="@color/chi" />
+
+        </RadioGroup>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -3,6 +3,7 @@ package com.example.quanlychitieu.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -20,11 +21,27 @@ public class DanhMucAdapter
 
     private final List<DanhMuc> danhSach = new ArrayList<>();
 
+    private final OnDanhMucActionListener listener;
+
+    // Interface xử lý sự kiện Sửa và Xóa
+    public interface OnDanhMucActionListener {
+
+        void onSua(DanhMuc danhMuc);
+
+        void onXoa(DanhMuc danhMuc);
+    }
+
     public DanhMucAdapter() {
+        this(null);
+    }
+
+    public DanhMucAdapter(OnDanhMucActionListener listener) {
+        this.listener = listener;
     }
 
     // Cập nhật dữ liệu danh mục
     public void setData(List<DanhMuc> danhSachMoi) {
+
         danhSach.clear();
 
         if (danhSachMoi != null) {
@@ -88,6 +105,40 @@ public class DanhMucAdapter
                     )
             );
         }
+
+        // Kích hoạt nút khi Fragment đã cung cấp listener
+        holder.btnSuaDanhMuc.setEnabled(listener != null);
+        holder.btnXoaDanhMuc.setEnabled(listener != null);
+
+        // Sự kiện Sửa danh mục
+        holder.btnSuaDanhMuc.setOnClickListener(v -> {
+
+            int currentPosition =
+                    holder.getBindingAdapterPosition();
+
+            if (listener != null
+                    && currentPosition != RecyclerView.NO_POSITION) {
+
+                listener.onSua(
+                        danhSach.get(currentPosition)
+                );
+            }
+        });
+
+        // Sự kiện Xóa danh mục
+        holder.btnXoaDanhMuc.setOnClickListener(v -> {
+
+            int currentPosition =
+                    holder.getBindingAdapterPosition();
+
+            if (listener != null
+                    && currentPosition != RecyclerView.NO_POSITION) {
+
+                listener.onXoa(
+                        danhSach.get(currentPosition)
+                );
+            }
+        });
     }
 
     @Override
@@ -103,12 +154,26 @@ public class DanhMucAdapter
         private final TextView tvTenDanhMuc;
         private final TextView tvLoaiDanhMuc;
 
+        private final ImageButton btnSuaDanhMuc;
+        private final ImageButton btnXoaDanhMuc;
+
         public DanhMucViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            tvBieuTuong = itemView.findViewById(R.id.tvBieuTuong);
-            tvTenDanhMuc = itemView.findViewById(R.id.tvTenDanhMuc);
-            tvLoaiDanhMuc = itemView.findViewById(R.id.tvLoaiDanhMuc);
+            tvBieuTuong =
+                    itemView.findViewById(R.id.tvBieuTuong);
+
+            tvTenDanhMuc =
+                    itemView.findViewById(R.id.tvTenDanhMuc);
+
+            tvLoaiDanhMuc =
+                    itemView.findViewById(R.id.tvLoaiDanhMuc);
+
+            btnSuaDanhMuc =
+                    itemView.findViewById(R.id.btnSuaDanhMuc);
+
+            btnXoaDanhMuc =
+                    itemView.findViewById(R.id.btnXoaDanhMuc);
         }
     }
 }
