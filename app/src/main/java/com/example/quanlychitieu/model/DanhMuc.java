@@ -29,6 +29,6 @@ public class DanhMuc {
 
     @Override
     public String toString() {
-        return (bieuTuong != null ? bieuTuong + " " : "") + ten;
+        return ten;
     }
 }

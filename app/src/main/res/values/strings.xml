@@ -22,7 +22,6 @@
     <string name="danh_muc_trong">Chưa có danh mục nào</string>
     <string name="sua_danh_muc">Sửa danh mục</string>
     <string name="ten_danh_muc">Tên danh mục</string>
-    <string name="bieu_tuong_danh_muc">Biểu tượng (emoji)</string>
     <string name="loai_danh_muc">Loại danh mục</string>
     <string name="loi_ten_danh_muc">Vui lòng nhập tên danh mục</string>
     <string name="loi_luu_danh_muc">Tên danh mục bị trùng hoặc không thể lưu</string>
@@ -32,4 +31,6 @@
     <string name="loi_xoa_danh_muc">Không thể xóa danh mục</string>
     <string name="loi_doi_loai_danh_muc">Không thể đổi loại danh mục đang có giao dịch</string>
     <string name="xac_nhan_xoa_danh_muc">Bạn có chắc chắn muốn xóa danh mục \"%1$s\"? Ngân sách gắn với danh mục này (nếu có) cũng sẽ bị xóa.</string>
+    <string name="them_giao_dich">Thêm giao dịch</string>
+    <string name="giao_dich_trong">Chưa có giao dịch nào</string>
 </resources>

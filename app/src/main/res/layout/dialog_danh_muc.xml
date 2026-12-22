@@ -26,22 +26,6 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Nhập biểu tượng danh mục -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="@string/bieu_tuong_danh_muc">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etBieuTuongDanhMuc"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text"
-                android:maxLines="1" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
         <!-- Tiêu đề chọn loại danh mục -->
         <TextView
             android:layout_width="match_parent"

@@ -51,4 +51,44 @@ public class GiaoDichDB {
         }
         return ds;
     }
+
+    // Lấy toàn bộ giao dịch
+    public List<GiaoDich> getAll() {
+
+        List<GiaoDich> ds = new ArrayList<>();
+
+        SQLiteDatabase db = helper.getReadableDatabase();
+
+        String sql =
+                "SELECT g.id, g.so_tien, g.ngay, g.ghi_chu, " +
+                        "g.danh_muc_id, d.ten AS ten_dm, " +
+                        "d.bieu_tuong AS icon_dm, d.loai AS loai_dm " +
+                        "FROM GiaoDich g " +
+                        "JOIN DanhMuc d ON g.danh_muc_id = d.id " +
+                        "ORDER BY g.ngay DESC, g.id DESC";
+
+        try (Cursor c = db.rawQuery(sql, null)) {
+
+            while (c.moveToNext()) {
+
+                GiaoDich gd = new GiaoDich(
+                        c.getInt(0),
+                        c.getLong(1),
+                        c.getString(2),
+                        c.getString(3),
+                        c.getInt(4)
+                );
+
+                gd.setTenDanhMuc(c.getString(5));
+
+                gd.setBieuTuongDanhMuc(c.getString(6));
+
+                gd.setLoai(c.getInt(7));
+
+                ds.add(gd);
+            }
+        }
+
+        return ds;
+    }
 }

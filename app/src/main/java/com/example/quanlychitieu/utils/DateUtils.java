@@ -6,35 +6,73 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-public class DateUtils {
-    private static final String FORMAT_DB = "yyyy-MM-dd";
-    private static final String FORMAT_HIEN_THI = "dd/MM/yyyy";
+public final class DateUtils {
 
-    // Ngày hôm nay, dạng lưu CSDL
-    public static String homNay() {
-        return new SimpleDateFormat(FORMAT_DB, Locale.getDefault()).format(new Date());
+    private DateUtils() {
     }
 
-    // Từ ngày/tháng/năm của DatePicker -> chuỗi lưu CSDL (tháng ở đây là 1-12)
-    public static String taoChuoiDb(int ngay, int thang, int nam) {
-        return String.format(Locale.US, "%04d-%02d-%02d", nam, thang, ngay);
+    public static final String DINH_DANG_LUU = "yyyy-MM-dd";
+
+    public static final String DINH_DANG_HIEN_THI = "dd/MM/yyyy";
+
+    // Lấy ngày hiện tại theo định dạng SQLite
+    public static String ngayHienTai() {
+
+        SimpleDateFormat formatter = new SimpleDateFormat(
+                DINH_DANG_LUU,
+                Locale.US
+        );
+
+        return formatter.format(new Date());
     }
 
-    // "2026-12-16" -> "16/12/2026"
-    public static String dbSangHienThi(String ngayDb) {
-        try {
-            Date d = new SimpleDateFormat(FORMAT_DB, Locale.US).parse(ngayDb);
-            return new SimpleDateFormat(FORMAT_HIEN_THI, Locale.US).format(d);
-        } catch (ParseException | NullPointerException e) {
-            return ngayDb;
-        }
-    }
-
+    // Lấy tháng hiện tại (1 - 12)
     public static int thangHienTai() {
-        return Calendar.getInstance().get(Calendar.MONTH) + 1;   // Calendar tính tháng từ 0
+
+        return Calendar.getInstance().get(Calendar.MONTH) + 1;
     }
 
+    // Lấy năm hiện tại
     public static int namHienTai() {
+
         return Calendar.getInstance().get(Calendar.YEAR);
+    }
+
+    // Chuyển ngày SQLite sang định dạng hiển thị
+    public static String dinhDangHienThi(String ngay) {
+
+        if (ngay == null || ngay.trim().isEmpty()) {
+            return "";
+        }
+
+        if (!ngay.matches("\\d{4}-\\d{2}-\\d{2}")) {
+            return ngay;
+        }
+
+        SimpleDateFormat inputFormat = new SimpleDateFormat(
+                DINH_DANG_LUU,
+                Locale.US
+        );
+
+        inputFormat.setLenient(false);
+
+        SimpleDateFormat outputFormat = new SimpleDateFormat(
+                DINH_DANG_HIEN_THI,
+                Locale.US
+        );
+
+        try {
+
+            Date date = inputFormat.parse(ngay);
+
+            if (date != null) {
+                return outputFormat.format(date);
+            }
+
+        } catch (ParseException e) {
+            return ngay;
+        }
+
+        return ngay;
     }
 }

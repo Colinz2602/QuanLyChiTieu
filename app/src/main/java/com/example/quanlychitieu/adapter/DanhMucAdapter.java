@@ -70,15 +70,6 @@ public class DanhMucAdapter
     ) {
         DanhMuc danhMuc = danhSach.get(position);
 
-        // Hiển thị biểu tượng
-        String bieuTuong = danhMuc.getBieuTuong();
-
-        if (bieuTuong == null || bieuTuong.trim().isEmpty()) {
-            bieuTuong = "📁";
-        }
-
-        holder.tvBieuTuong.setText(bieuTuong);
-
         // Hiển thị tên danh mục
         holder.tvTenDanhMuc.setText(danhMuc.getTen());
 
@@ -149,8 +140,6 @@ public class DanhMucAdapter
     // ViewHolder quản lý giao diện của một danh mục
     public static class DanhMucViewHolder
             extends RecyclerView.ViewHolder {
-
-        private final TextView tvBieuTuong;
         private final TextView tvTenDanhMuc;
         private final TextView tvLoaiDanhMuc;
 
@@ -159,9 +148,6 @@ public class DanhMucAdapter
 
         public DanhMucViewHolder(@NonNull View itemView) {
             super(itemView);
-
-            tvBieuTuong =
-                    itemView.findViewById(R.id.tvBieuTuong);
 
             tvTenDanhMuc =
                     itemView.findViewById(R.id.tvTenDanhMuc);

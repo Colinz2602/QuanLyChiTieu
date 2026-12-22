@@ -1,17 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
     tools:context=".ui.giaodich.GiaoDichFragment">
 
+    <!-- Tiêu đề màn hình -->
     <TextView
-        android:layout_width="wrap_content"
+        android:id="@+id/tvTieuDeGiaoDich"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
         android:text="@string/tab_giao_dich"
-        android:textSize="24sp"
+        android:textSize="26sp"
         android:textStyle="bold" />
 
-</FrameLayout>
+    <!-- Vùng hiển thị danh sách giao dịch -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="16dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvGiaoDich"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp" />
+
+        <!-- Trạng thái không có giao dịch -->
+        <TextView
+            android:id="@+id/tvGiaoDichTrong"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/giao_dich_trong"
+            android:textColor="@color/chu_phu"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- Nút thêm giao dịch -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnThemGiaoDich"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:enabled="false"
+        android:text="@string/them_giao_dich" />
+
+</LinearLayout>

@@ -175,9 +175,6 @@ public class DanhMucFragment extends Fragment {
         TextInputEditText etTenDanhMuc =
                 dialogView.findViewById(R.id.etTenDanhMuc);
 
-        TextInputEditText etBieuTuongDanhMuc =
-                dialogView.findViewById(R.id.etBieuTuongDanhMuc);
-
         RadioGroup rgLoaiDialog =
                 dialogView.findViewById(R.id.rgLoaiDialog);
 
@@ -185,10 +182,6 @@ public class DanhMucFragment extends Fragment {
 
             // Hiển thị dữ liệu hiện tại
             etTenDanhMuc.setText(danhMucCu.getTen());
-
-            etBieuTuongDanhMuc.setText(
-                    danhMucCu.getBieuTuong()
-            );
 
             // Chọn đúng loại danh mục cũ
             if (danhMucCu.getLoai() == DanhMuc.LOAI_THU) {
@@ -253,12 +246,6 @@ public class DanhMucFragment extends Fragment {
                             : etTenDanhMuc.getText()
                             .toString().trim();
 
-                    String bieuTuong =
-                            etBieuTuongDanhMuc.getText() == null
-                                    ? ""
-                                    : etBieuTuongDanhMuc.getText()
-                                    .toString().trim();
-
                     // Kiểm tra tên danh mục
                     if (ten.isEmpty()) {
 
@@ -294,11 +281,6 @@ public class DanhMucFragment extends Fragment {
                         return;
                     }
 
-                    // Biểu tượng mặc định
-                    if (bieuTuong.isEmpty()) {
-                        bieuTuong = "📁";
-                    }
-
                     // Giữ nguyên ID khi sửa
                     int id = dangSua
                             ? danhMucCu.getId()
@@ -308,7 +290,7 @@ public class DanhMucFragment extends Fragment {
                             id,
                             ten,
                             loai,
-                            bieuTuong
+                            dangSua ? danhMucCu.getBieuTuong() : null
                     );
 
                     boolean thanhCong;
