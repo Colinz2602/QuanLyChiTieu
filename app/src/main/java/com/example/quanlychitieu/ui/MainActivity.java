@@ -32,24 +32,5 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
-        DanhMucDB dmDao = new DanhMucDB(this);
-        NganSachDB nsDao = new NganSachDB(this);
-
-// Thêm danh mục mới, rồi thử thêm trùng tên
-        long a = dmDao.insert(new DanhMuc(0, "Cà phê", DanhMuc.LOAI_CHI, "☕"));
-        long b = dmDao.insert(new DanhMuc(0, "Cà phê", DanhMuc.LOAI_CHI, "☕"));
-        Log.d("TEST_DB", "Insert lần 1 = " + a + ", lần 2 (trùng) = " + b);   // lần 2 phải là -1
-
-// Danh mục đang có giao dịch thì không xóa được
-        DanhMuc anUong = dmDao.getAllByLoai(DanhMuc.LOAI_CHI).get(0);
-        Log.d("TEST_DB", "Xóa danh mục đang dùng = " + dmDao.delete(anUong.getId()));  // -1 nếu đã có giao dịch
-
-// Ngân sách: đặt 2 lần, chỉ được 1 dòng
-        int t = DateUtils.thangHienTai(), n = DateUtils.namHienTai();
-        nsDao.datNganSach(new NganSach(0, t, n, 3000000, null));
-        nsDao.datNganSach(new NganSach(0, t, n, 3500000, null));
-        Log.d("TEST_DB", "Số ngân sách tháng này = " + nsDao.getAllByThang(t, n).size());  // 1
-        Log.d("TEST_DB", "Hạn mức = " + com.nhom.quanlychitieu.utils.MoneyUtils.dinhDang(nsDao.getByThang(t, n, null).getHanMuc()));  // 3.500.000 ₫
     }
 }
