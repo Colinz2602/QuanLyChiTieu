@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="1dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp">
+
+        <!-- Biểu tượng danh mục -->
+        <TextView
+            android:id="@+id/tvBieuTuong"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:textSize="28sp"
+            tools:text="🍜" />
+
+        <!-- Thông tin danh mục -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTenDanhMuc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Ăn uống" />
+
+            <TextView
+                android:id="@+id/tvLoaiDanhMuc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="14sp"
+                tools:text="@string/loai_chi"
+                tools:textColor="@color/chi" />
+
+        </LinearLayout>
+
+        <!-- Nút sửa -->
+        <ImageButton
+            android:id="@+id/btnSuaDanhMuc"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/sua"
+            android:src="@android:drawable/ic_menu_edit"
+            android:enabled="false"
+            app:tint="@color/primary" />
+
+        <!-- Nút xóa -->
+        <ImageButton
+            android:id="@+id/btnXoaDanhMuc"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/xoa"
+            android:src="@android:drawable/ic_menu_delete"
+            android:enabled="false"
+            app:tint="@color/chi" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

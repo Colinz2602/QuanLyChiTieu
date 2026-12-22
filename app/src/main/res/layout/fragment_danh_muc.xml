@@ -1,17 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
     tools:context=".ui.danhmuc.DanhMucFragment">
 
+    <!-- Tiêu đề màn hình -->
     <TextView
-        android:layout_width="wrap_content"
+        android:id="@+id/tvTieuDeDanhMuc"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
         android:text="@string/tab_danh_muc"
-        android:textSize="24sp"
+        android:textSize="26sp"
         android:textStyle="bold" />
 
-</FrameLayout>
+    <!-- Bộ lọc danh mục -->
+    <RadioGroup
+        android:id="@+id/rgLoaiDanhMuc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="12dp"
+        android:checkedButton="@id/rbTatCa"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/rbTatCa"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/danh_muc_tat_ca" />
+
+        <RadioButton
+            android:id="@+id/rbThu"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/loai_thu" />
+
+        <RadioButton
+            android:id="@+id/rbChi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/loai_chi" />
+
+    </RadioGroup>
+
+    <!-- Vùng hiển thị danh sách -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDanhMuc"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp" />
+
+        <!-- Trạng thái không có dữ liệu -->
+        <TextView
+            android:id="@+id/tvDanhMucTrong"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/danh_muc_trong"
+            android:textColor="@color/chu_phu"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- Nút thêm danh mục -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnThemDanhMuc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:enabled="false"
+        android:text="@string/them_danh_muc" />
+
+</LinearLayout>
