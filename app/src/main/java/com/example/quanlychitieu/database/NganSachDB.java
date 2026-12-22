@@ -28,8 +28,6 @@ public class NganSachDB {
                 danhMucId);
     }
 
-    // Đặt ngân sách: chưa có thì thêm, có rồi thì cập nhật hạn mức (không tạo dòng trùng)
-    // Đặt hoặc cập nhật ngân sách
     public boolean datNganSach(NganSach ns) {
 
         if (ns == null
@@ -47,7 +45,6 @@ public class NganSachDB {
 
         try {
 
-            // Tìm ngân sách đã tồn tại
             NganSach cu = getByThang(
                     ns.getThang(),
                     ns.getNam(),
@@ -65,7 +62,6 @@ public class NganSachDB {
 
             if (cu != null) {
 
-                // Cập nhật hạn mức ngân sách hiện tại
                 int ketQua = db.update(
                         DatabaseHelper.T_NGANSACH,
                         v,
@@ -79,7 +75,6 @@ public class NganSachDB {
 
             } else {
 
-                // Tạo ngân sách mới
                 v.put(
                         DatabaseHelper.NS_THANG,
                         ns.getThang()
@@ -126,7 +121,6 @@ public class NganSachDB {
         }
     }
 
-    // danhMucId = null -> ngân sách tổng của tháng
     public NganSach getByThang(int thang, int nam, Integer danhMucId) {
         SQLiteDatabase db = helper.getReadableDatabase();
         String sql = "SELECT * FROM " + DatabaseHelper.T_NGANSACH +

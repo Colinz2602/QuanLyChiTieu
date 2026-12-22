@@ -52,7 +52,6 @@ public class MainActivity extends AppCompatActivity {
                 item -> showFragment(item.getItemId())
         );
 
-        // Không tạo lại Fragment khi Activity được khôi phục
         if (savedInstanceState == null) {
             showFragment(R.id.nav_tong_quan);
         }
@@ -65,7 +64,6 @@ public class MainActivity extends AppCompatActivity {
         Fragment currentFragment = getSupportFragmentManager()
                 .findFragmentById(R.id.fragment_container);
 
-        // Không tạo lại Fragment nếu đang ở đúng tab
         if (currentFragment != null
                 && tag.equals(currentFragment.getTag())) {
             return true;

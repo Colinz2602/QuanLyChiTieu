@@ -9,7 +9,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "chitieu.db";
     private static final int DB_VERSION = 1;
 
-    // Tên bảng & cột
     public static final String T_DANHMUC = "DanhMuc";
     public static final String DM_ID = "id";
     public static final String DM_TEN = "ten";
@@ -30,7 +29,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String NS_HANMUC = "han_muc";
     public static final String NS_DANHMUC_ID = "danh_muc_id";
 
-    // Singleton: cả app dùng chung 1 đối tượng
     private static DatabaseHelper instance;
 
     public static synchronized DatabaseHelper getInstance(Context context) {
@@ -44,7 +42,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         super(context, DB_NAME, null, DB_VERSION);
     }
 
-    // Bật khóa ngoại
     @Override
     public void onConfigure(SQLiteDatabase db) {
         super.onConfigure(db);
@@ -101,10 +98,73 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Với đồ án: xóa và tạo lại. App thật thì phải migrate để không mất dữ liệu.
         db.execSQL("DROP TABLE IF EXISTS " + T_NGANSACH);
         db.execSQL("DROP TABLE IF EXISTS " + T_GIAODICH);
         db.execSQL("DROP TABLE IF EXISTS " + T_DANHMUC);
         onCreate(db);
+    }
+
+    @Override
+    public void onOpen(SQLiteDatabase db) {
+        super.onOpen(db);
+
+        if (db.isReadOnly()) {
+            return;
+        }
+
+        Object[][] duLieuMau = {
+                {3000000L, "2026-11-01", "Tiền sinh hoạt tháng 11", "Tiền gia đình gửi"},
+                {1200000L, "2026-11-02", "Tiền phòng tháng 11", "Tiền trọ"},
+                {450000L, "2026-11-08", "Chi phí ăn uống", "Ăn uống"},
+                {150000L, "2026-11-15", "Vé xe buýt", "Đi lại"},
+                {200000L, "2026-11-20", "Mua giáo trình", "Sách vở"},
+                {3500000L, "2026-12-01", "Tiền sinh hoạt tháng 12", "Tiền gia đình gửi"},
+                {1400000L, "2026-12-02", "Tiền phòng tháng 12", "Tiền trọ"},
+                {1500000L, "2026-12-03", "Lương làm thêm", "Lương làm thêm"},
+                {600000L, "2026-12-05", "Chi phí ăn uống tuần đầu", "Ăn uống"},
+                {180000L, "2026-12-08", "Tiền xăng xe", "Đi lại"},
+                {250000L, "2026-12-10", "Mua sách và tài liệu", "Sách vở"},
+                {300000L, "2026-12-12", "Mua đồ dùng cá nhân", "Mua sắm"},
+                {220000L, "2026-12-16", "Ăn uống cùng bạn bè", "Ăn uống"},
+                {150000L, "2026-12-18", "Xem phim", "Giải trí"},
+                {100000L, "2026-12-20", "In tài liệu và chi phí khác", "Khác (chi)"}
+        };
+
+        db.beginTransaction();
+
+        try {
+            for (Object[] gd : duLieuMau) {
+                db.execSQL(
+                        "INSERT INTO GiaoDich " +
+                                "(so_tien, ngay, ghi_chu, danh_muc_id) " +
+                                "SELECT ?, ?, ?, d.id FROM DanhMuc d " +
+                                "WHERE d.ten = ? AND NOT EXISTS (" +
+                                "SELECT 1 FROM GiaoDich g " +
+                                "WHERE g.so_tien = ? AND g.ngay = ? " +
+                                "AND g.ghi_chu = ? AND g.danh_muc_id = d.id)",
+                        new Object[]{
+                                gd[0], gd[1], gd[2], gd[3],
+                                gd[0], gd[1], gd[2]
+                        }
+                );
+            }
+
+            for (int thang : new int[]{11, 12}) {
+                db.execSQL(
+                        "INSERT INTO NganSach " +
+                                "(thang, nam, han_muc, danh_muc_id) " +
+                                "SELECT ?, 2026, 3000000, NULL " +
+                                "WHERE NOT EXISTS (" +
+                                "SELECT 1 FROM NganSach " +
+                                "WHERE thang = ? AND nam = 2026 " +
+                                "AND danh_muc_id IS NULL)",
+                        new Object[]{thang, thang}
+                );
+            }
+
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
     }
 }

@@ -61,4 +61,33 @@
     <string name="loi_luu_ngan_sach">Không thể lưu ngân sách</string>
     <string name="luu_ngan_sach_thanh_cong">Lưu ngân sách thành công</string>
     <string name="loi_tai_ngan_sach">Không thể tải ngân sách</string>
+    <string name="gd_loc_thang">Tháng</string>
+    <string name="gd_loc_nam">Năm</string>
+    <string name="gd_tim_kiem">Tìm theo danh mục, ghi chú</string>
+    <string name="gd_khong_co_du_lieu">Chưa có giao dịch trong tháng này</string>
+    <string name="gd_khong_co_ket_qua">Không tìm thấy giao dịch phù hợp</string>
+    <string name="gd_loi_tai_du_lieu">Không thể tải danh sách giao dịch</string>
+    <string name="tq_thang">Tháng</string>
+    <string name="tq_nam">Năm</string>
+
+    <string name="tq_so_du">Số dư trong tháng: %1$s</string>
+    <string name="tq_tong_thu">Tổng thu: %1$s</string>
+    <string name="tq_tong_chi">Tổng chi: %1$s</string>
+
+    <string name="tq_ngan_sach">Ngân sách tháng</string>
+    <string name="tq_han_muc">Hạn mức: %1$s</string>
+    <string name="tq_con_lai">Còn lại: %1$s</string>
+    <string name="tq_ty_le">Đã sử dụng: %1$.1f%%</string>
+
+    <string name="tq_chua_dat_ngan_sach">Chưa đặt ngân sách cho tháng này</string>
+    <string name="tq_ngan_sach_an_toan">Chi tiêu trong mức ngân sách an toàn</string>
+    <string name="tq_ngan_sach_canh_bao">Cảnh báo: Sắp hết hoặc đã dùng hết ngân sách!</string>
+    <string name="tq_ngan_sach_vuot">Cảnh báo: Đã vượt ngân sách %1$s!</string>
+
+    <string name="tq_thong_ke_danh_muc">Thống kê chi theo danh mục</string>
+    <string name="tq_danh_muc_trong">Chưa có khoản chi trong tháng này</string>
+    <string name="tq_danh_muc_dong">%1$s\n%2$s (%3$.1f%%)</string>
+
+    <string name="tq_khong_co_gia_tri">—</string>
+    <string name="tq_loi_tai_du_lieu">Không thể tải dữ liệu tổng quan</string>
 </resources>

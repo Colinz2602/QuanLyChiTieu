@@ -5,7 +5,7 @@ public class NganSach {
     private int thang;
     private int nam;
     private long hanMuc;
-    private Integer danhMucId; // null = ngân sách tổng
+    private Integer danhMucId;
 
     public NganSach() {}
 

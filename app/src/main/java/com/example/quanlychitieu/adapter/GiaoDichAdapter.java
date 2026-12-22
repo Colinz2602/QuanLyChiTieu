@@ -26,7 +26,6 @@ public class GiaoDichAdapter
 
     private final OnGiaoDichActionListener listener;
 
-    // Interface xử lý sự kiện Sửa và Xóa
     public interface OnGiaoDichActionListener {
 
         void onSua(GiaoDich giaoDich);
@@ -42,7 +41,6 @@ public class GiaoDichAdapter
         this.listener = listener;
     }
 
-    // Cập nhật danh sách giao dịch
     public void setData(List<GiaoDich> danhSachMoi) {
 
         danhSach.clear();
@@ -79,26 +77,22 @@ public class GiaoDichAdapter
 
         GiaoDich giaoDich = danhSach.get(position);
 
-        // Hiển thị tên danh mục
         holder.tvTenDanhMucGiaoDich.setText(
                 giaoDich.getTenDanhMuc()
         );
 
-        // Hiển thị ngày giao dịch
         holder.tvNgayGiaoDich.setText(
                 DateUtils.dinhDangHienThi(
                         giaoDich.getNgay()
                 )
         );
 
-        // Định dạng số tiền
         String soTien = MoneyUtils.dinhDang(
                 giaoDich.getSoTien()
         );
 
         int color;
 
-        // Hiển thị số tiền và loại giao dịch
         if (giaoDich.getLoai() == DanhMuc.LOAI_THU) {
 
             holder.tvSoTienGiaoDich.setText(
@@ -130,12 +124,10 @@ public class GiaoDichAdapter
             );
         }
 
-        // Áp dụng màu cho số tiền và loại giao dịch
         holder.tvSoTienGiaoDich.setTextColor(color);
 
         holder.tvLoaiGiaoDich.setTextColor(color);
 
-        // Hiển thị ghi chú
         String ghiChu = giaoDich.getGhiChu();
 
         if (ghiChu == null || ghiChu.trim().isEmpty()) {
@@ -155,12 +147,10 @@ public class GiaoDichAdapter
             );
         }
 
-        // Kích hoạt nút khi Fragment cung cấp listener
         holder.btnSuaGiaoDich.setEnabled(listener != null);
 
         holder.btnXoaGiaoDich.setEnabled(listener != null);
 
-// Sự kiện Sửa giao dịch
         holder.btnSuaGiaoDich.setOnClickListener(v -> {
 
             int currentPosition =
@@ -175,7 +165,6 @@ public class GiaoDichAdapter
             }
         });
 
-// Sự kiện Xóa giao dịch
         holder.btnXoaGiaoDich.setOnClickListener(v -> {
 
             int currentPosition =
@@ -197,7 +186,6 @@ public class GiaoDichAdapter
         return danhSach.size();
     }
 
-    // ViewHolder quản lý giao diện một giao dịch
     public static class GiaoDichViewHolder
             extends RecyclerView.ViewHolder {
 

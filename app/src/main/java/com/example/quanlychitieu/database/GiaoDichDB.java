@@ -9,7 +9,8 @@ import com.example.quanlychitieu.model.GiaoDich;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import com.example.quanlychitieu.model.ThongKeDanhMuc;
+import java.util.Locale;
 public class GiaoDichDB {
     private final DatabaseHelper helper;
 
@@ -36,7 +37,10 @@ public class GiaoDichDB {
                         "FROM GiaoDich g JOIN DanhMuc d ON g.danh_muc_id = d.id " +
                         "WHERE strftime('%m', g.ngay) = ? AND strftime('%Y', g.ngay) = ? " +
                         "ORDER BY g.ngay DESC, g.id DESC";
-        String[] args = { String.format("%02d", thang), String.valueOf(nam) };
+        String[] args = {
+                String.format(Locale.ROOT, "%02d", thang),
+                String.format(Locale.ROOT, "%04d", nam)
+        };
 
         try (Cursor c = db.rawQuery(sql, args)) {
             while (c.moveToNext()) {
@@ -52,7 +56,6 @@ public class GiaoDichDB {
         return ds;
     }
 
-    // Lấy toàn bộ giao dịch
     public List<GiaoDich> getAll() {
 
         List<GiaoDich> ds = new ArrayList<>();
@@ -91,7 +94,6 @@ public class GiaoDichDB {
 
         return ds;
     }
-    // Lấy giao dịch theo ID
     public GiaoDich getById(int id) {
 
         SQLiteDatabase db = helper.getReadableDatabase();
@@ -132,7 +134,6 @@ public class GiaoDichDB {
 
         return null;
     }
-    // Cập nhật giao dịch theo ID
     public int update(GiaoDich gd) {
 
         SQLiteDatabase db = helper.getWritableDatabase();
@@ -168,7 +169,7 @@ public class GiaoDichDB {
                 }
         );
     }
-    // Xóa giao dịch theo ID
+
     public int delete(int id) {
 
         SQLiteDatabase db = helper.getWritableDatabase();
@@ -180,5 +181,152 @@ public class GiaoDichDB {
                         String.valueOf(id)
                 }
         );
+    }
+
+    public long tongTheoLoai(int loai, int thang, int nam) {
+
+        SQLiteDatabase db = helper.getReadableDatabase();
+
+        String sql =
+                "SELECT COALESCE(SUM(g.so_tien), 0) " +
+                        "FROM GiaoDich g " +
+                        "JOIN DanhMuc d ON g.danh_muc_id = d.id " +
+                        "WHERE d.loai = ? " +
+                        "AND strftime('%m', g.ngay) = ? " +
+                        "AND strftime('%Y', g.ngay) = ?";
+
+        String[] args = {
+                String.valueOf(loai),
+                String.format(java.util.Locale.ROOT, "%02d", thang),
+                String.format(java.util.Locale.ROOT, "%04d", nam)
+        };
+
+        try (Cursor c = db.rawQuery(sql, args)) {
+
+            if (c.moveToFirst()) {
+                return c.getLong(0);
+            }
+        }
+
+        return 0;
+    }
+
+    public List<GiaoDich> timKiem(
+            String tuKhoa,
+            int thang,
+            int nam
+    ) {
+
+        List<GiaoDich> danhSach = getByThang(thang, nam);
+
+        String key = tuKhoa == null
+                ? ""
+                : tuKhoa.trim().toLowerCase(Locale.ROOT);
+
+        if (key.isEmpty()) {
+            return danhSach;
+        }
+
+        List<GiaoDich> ketQua = new ArrayList<>();
+
+        for (GiaoDich gd : danhSach) {
+
+            String tenDanhMuc =
+                    gd.getTenDanhMuc() == null
+                            ? ""
+                            : gd.getTenDanhMuc()
+                            .toLowerCase(Locale.ROOT);
+
+            String ghiChu =
+                    gd.getGhiChu() == null
+                            ? ""
+                            : gd.getGhiChu()
+                            .toLowerCase(Locale.ROOT);
+
+            if (tenDanhMuc.contains(key)
+                    || ghiChu.contains(key)) {
+
+                ketQua.add(gd);
+            }
+        }
+
+        return ketQua;
+    }
+
+    public long tongChiTheoDanhMuc(
+            int danhMucId,
+            int thang,
+            int nam
+    ) {
+
+        SQLiteDatabase db = helper.getReadableDatabase();
+
+        String sql =
+                "SELECT COALESCE(SUM(g.so_tien), 0) " +
+                        "FROM GiaoDich g " +
+                        "JOIN DanhMuc d ON g.danh_muc_id = d.id " +
+                        "WHERE d.loai = 0 " +
+                        "AND g.danh_muc_id = ? " +
+                        "AND strftime('%m', g.ngay) = ? " +
+                        "AND strftime('%Y', g.ngay) = ?";
+
+        String[] args = {
+                String.valueOf(danhMucId),
+                String.format(Locale.ROOT, "%02d", thang),
+                String.format(Locale.ROOT, "%04d", nam)
+        };
+
+        try (Cursor c = db.rawQuery(sql, args)) {
+
+            if (c.moveToFirst()) {
+                return c.getLong(0);
+            }
+        }
+
+        return 0;
+    }
+
+    public List<ThongKeDanhMuc> thongKeChiTheoDanhMuc(
+            int thang,
+            int nam
+    ) {
+
+        List<ThongKeDanhMuc> danhSach = new ArrayList<>();
+
+        SQLiteDatabase db = helper.getReadableDatabase();
+
+        String sql =
+                "SELECT d.id, d.ten, d.bieu_tuong, " +
+                        "SUM(g.so_tien) AS tong_tien " +
+                        "FROM GiaoDich g " +
+                        "JOIN DanhMuc d ON g.danh_muc_id = d.id " +
+                        "WHERE d.loai = 0 " +
+                        "AND strftime('%m', g.ngay) = ? " +
+                        "AND strftime('%Y', g.ngay) = ? " +
+                        "GROUP BY d.id, d.ten, d.bieu_tuong " +
+                        "ORDER BY tong_tien DESC, d.id ASC";
+
+        String[] args = {
+                String.format(Locale.ROOT, "%02d", thang),
+                String.format(Locale.ROOT, "%04d", nam)
+        };
+
+        try (Cursor c = db.rawQuery(sql, args)) {
+
+            while (c.moveToNext()) {
+
+                ThongKeDanhMuc thongKe =
+                        new ThongKeDanhMuc(
+                                c.getInt(0),
+                                c.getString(1),
+                                c.getString(2),
+                                c.getLong(3)
+                        );
+
+                danhSach.add(thongKe);
+            }
+        }
+
+        return danhSach;
     }
 }

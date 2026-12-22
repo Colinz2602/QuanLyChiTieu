@@ -80,7 +80,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
                 R.layout.activity_them_sua_giao_dich
         );
 
-        // Xử lý thanh hệ thống và bàn phím
         ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(R.id.main_them_sua_giao_dich),
                 (v, insets) -> {
@@ -105,7 +104,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
         khoiTaoDatabase();
 
-// Xác định chế độ Thêm hoặc Sửa
         dangSua = getIntent().hasExtra(EXTRA_GIAO_DICH_ID);
 
         giaoDichId = getIntent().getIntExtra(
@@ -113,10 +111,8 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
                 -1
         );
 
-// Khởi tạo ngày giao dịch
         khoiTaoNgay(savedInstanceState);
 
-// Tải giao dịch nếu đang ở chế độ Sửa
         if (dangSua) {
 
             boolean thanhCong = taiGiaoDichCanSua(
@@ -128,7 +124,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
             }
         }
 
-// Khôi phục lựa chọn khi Activity được tạo lại
         if (savedInstanceState != null) {
 
             int loai = savedInstanceState.getInt(
@@ -159,7 +154,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
         khoiTaoSuKien();
     }
 
-    // Ánh xạ các thành phần giao diện
     private void anhXa() {
 
         tvTieuDeGiaoDichForm =
@@ -187,25 +181,20 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
                 findViewById(R.id.btnLuuGiaoDich);
     }
 
-    // Khởi tạo sự kiện
     private void khoiTaoSuKien() {
 
-        // Đóng Activity khi nhấn Hủy
         btnHuyGiaoDich.setOnClickListener(
                 v -> finish()
         );
 
-        // Tải lại Spinner khi thay đổi loại Thu/Chi
         rgLoaiGiaoDich.setOnCheckedChangeListener(
                 (group, checkedId) -> taiDanhMucTheoLoai()
         );
 
-        // Mở DatePickerDialog
         btnChonNgayGiaoDich.setOnClickListener(
                 v -> hienThiDatePicker()
         );
 
-        // Kích hoạt nút Lưu giao dịch
         btnLuuGiaoDich.setEnabled(true);
 
         btnLuuGiaoDich.setOnClickListener(
@@ -234,30 +223,23 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
     }
     private void taiDanhMucTheoLoai() {
 
-        // Xác định loại giao dịch đang chọn
         int loai = layLoaiGiaoDich();
 
-        // Lấy danh mục tương ứng từ SQLite
         List<DanhMuc> danhSach =
                 danhMucDB.getAllByLoai(loai);
 
-        // Khởi tạo Adapter cho Spinner
         ArrayAdapter<DanhMuc> adapter =
                 new ArrayAdapter<>(
                         this,
                         android.R.layout.simple_spinner_item,
                         danhSach
                 );
-
-        // Thiết lập giao diện danh sách xổ xuống
         adapter.setDropDownViewResource(
                 android.R.layout.simple_spinner_dropdown_item
         );
 
-        // Gán Adapter vào Spinner
         spDanhMucGiaoDich.setAdapter(adapter);
 
-        // Xử lý trường hợp không có danh mục
         spDanhMucGiaoDich.setEnabled(!danhSach.isEmpty());
 
         if (danhSach.isEmpty()) {
@@ -307,7 +289,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
     }
     private void hienThiDatePicker() {
 
-        // Tách ngày theo định dạng yyyy-MM-dd
         String[] parts = ngayGiaoDich.split("-");
 
         int nam = Integer.parseInt(parts[0]);
@@ -316,14 +297,12 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
         int ngay = Integer.parseInt(parts[2]);
 
-        // Khởi tạo DatePickerDialog
         DatePickerDialog datePickerDialog =
                 new DatePickerDialog(
                         this,
 
                         (view, year, month, dayOfMonth) -> {
 
-                            // Lưu ngày theo định dạng SQLite
                             ngayGiaoDich = String.format(
                                     Locale.US,
                                     "%04d-%02d-%02d",
@@ -332,7 +311,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
                                     dayOfMonth
                             );
 
-                            // Cập nhật ngày trên giao diện
                             capNhatNgayHienThi();
                         },
 
@@ -348,19 +326,16 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
             @NonNull Bundle outState
     ) {
 
-        // Lưu ngày giao dịch
         outState.putString(
                 KEY_NGAY_GIAO_DICH,
                 ngayGiaoDich
         );
 
-        // Lưu loại Thu/Chi đang chọn
         outState.putInt(
                 KEY_LOAI_GIAO_DICH,
                 layLoaiGiaoDich()
         );
 
-        // Lưu ID danh mục đang chọn
         DanhMuc danhMuc = layDanhMucDaChon();
 
         outState.putInt(
@@ -374,14 +349,12 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
     }
     private void luuGiaoDich() {
 
-        // Lấy số tiền người dùng nhập
         String soTienNhap =
                 etSoTienGiaoDich.getText() == null
                         ? ""
                         : etSoTienGiaoDich.getText()
                         .toString().trim();
 
-        // Không cho phép bỏ trống số tiền
         if (soTienNhap.isEmpty()) {
 
             etSoTienGiaoDich.setError(
@@ -395,7 +368,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
         long soTien;
 
-        // Chuyển số tiền sang kiểu long
         try {
 
             soTien = Long.parseLong(soTienNhap);
@@ -413,7 +385,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
             return;
         }
 
-        // Số tiền phải lớn hơn 0
         if (soTien <= 0) {
 
             etSoTienGiaoDich.setError(
@@ -425,7 +396,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
             return;
         }
 
-        // Lấy danh mục đang được chọn trong Spinner
         DanhMuc danhMuc = layDanhMucDaChon();
 
         if (danhMuc == null
@@ -440,14 +410,12 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
             return;
         }
 
-        // Lấy ghi chú
         String ghiChu =
                 etGhiChuGiaoDich.getText() == null
                         ? ""
                         : etGhiChuGiaoDich.getText()
                         .toString().trim();
 
-        // Tạo đối tượng giao dịch mới
         GiaoDich giaoDich = new GiaoDich(
                 dangSua ? giaoDichId : 0,
                 soTien,
@@ -456,7 +424,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
                 danhMuc.getId()
         );
 
-        // Ngăn nhấn Lưu nhiều lần
         btnLuuGiaoDich.setEnabled(false);
 
         boolean thanhCong;
@@ -465,13 +432,11 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
             if (dangSua) {
 
-                // Cập nhật giao dịch đã tồn tại
                 thanhCong =
                         giaoDichDB.update(giaoDich) > 0;
 
             } else {
 
-                // Thêm giao dịch mới
                 thanhCong =
                         giaoDichDB.insert(giaoDich) != -1;
             }
@@ -491,23 +456,18 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT
             ).show();
 
-            // Cho phép người dùng thử lại
             btnLuuGiaoDich.setEnabled(true);
 
             return;
         }
 
-        // Thông báo thêm giao dịch thành công
         Toast.makeText(
                 this,
                 R.string.them_giao_dich_thanh_cong,
                 Toast.LENGTH_SHORT
         ).show();
-
-        // Trả kết quả thành công
         setResult(RESULT_OK);
 
-        // Đóng Activity
         finish();
     }
 
@@ -524,7 +484,6 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
             giaoDich = null;
         }
 
-        // Xử lý giao dịch không tồn tại
         if (giaoDich == null) {
 
             Toast.makeText(
@@ -538,32 +497,26 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
             return false;
         }
 
-        // Thay đổi tiêu đề sang chế độ Sửa
         tvTieuDeGiaoDichForm.setText(
                 R.string.sua_giao_dich
         );
 
-        // Không ghi đè dữ liệu đang nhập khi xoay màn hình
         if (!napDuLieu) {
             return true;
         }
 
-        // Hiển thị số tiền cũ
         etSoTienGiaoDich.setText(
                 String.valueOf(giaoDich.getSoTien())
         );
 
-        // Hiển thị ghi chú cũ
         etGhiChuGiaoDich.setText(
                 giaoDich.getGhiChu()
         );
 
-        // Hiển thị ngày giao dịch cũ
         ngayGiaoDich = giaoDich.getNgay();
 
         capNhatNgayHienThi();
 
-        // Chọn loại Thu hoặc Chi
         if (giaoDich.getLoai() == DanhMuc.LOAI_THU) {
 
             rgLoaiGiaoDich.check(R.id.rbGiaoDichThu);
@@ -573,10 +526,8 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
             rgLoaiGiaoDich.check(R.id.rbGiaoDichChi);
         }
 
-        // Tải danh mục theo loại giao dịch
         taiDanhMucTheoLoai();
 
-        // Chọn danh mục cũ trong Spinner
         chonDanhMucTheoId(
                 giaoDich.getDanhMucId()
         );

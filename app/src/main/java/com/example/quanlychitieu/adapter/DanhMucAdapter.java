@@ -23,7 +23,6 @@ public class DanhMucAdapter
 
     private final OnDanhMucActionListener listener;
 
-    // Interface xử lý sự kiện Sửa và Xóa
     public interface OnDanhMucActionListener {
 
         void onSua(DanhMuc danhMuc);
@@ -39,7 +38,6 @@ public class DanhMucAdapter
         this.listener = listener;
     }
 
-    // Cập nhật dữ liệu danh mục
     public void setData(List<DanhMuc> danhSachMoi) {
 
         danhSach.clear();
@@ -70,10 +68,8 @@ public class DanhMucAdapter
     ) {
         DanhMuc danhMuc = danhSach.get(position);
 
-        // Hiển thị tên danh mục
         holder.tvTenDanhMuc.setText(danhMuc.getTen());
 
-        // Hiển thị loại danh mục và màu tương ứng
         if (danhMuc.getLoai() == DanhMuc.LOAI_THU) {
 
             holder.tvLoaiDanhMuc.setText(R.string.loai_thu);
@@ -97,11 +93,9 @@ public class DanhMucAdapter
             );
         }
 
-        // Kích hoạt nút khi Fragment đã cung cấp listener
         holder.btnSuaDanhMuc.setEnabled(listener != null);
         holder.btnXoaDanhMuc.setEnabled(listener != null);
 
-        // Sự kiện Sửa danh mục
         holder.btnSuaDanhMuc.setOnClickListener(v -> {
 
             int currentPosition =
@@ -116,7 +110,6 @@ public class DanhMucAdapter
             }
         });
 
-        // Sự kiện Xóa danh mục
         holder.btnXoaDanhMuc.setOnClickListener(v -> {
 
             int currentPosition =
@@ -137,7 +130,6 @@ public class DanhMucAdapter
         return danhSach.size();
     }
 
-    // ViewHolder quản lý giao diện của một danh mục
     public static class DanhMucViewHolder
             extends RecyclerView.ViewHolder {
         private final TextView tvTenDanhMuc;

@@ -8,7 +8,6 @@ public final class MoneyUtils {
     private MoneyUtils() {
     }
 
-    // Định dạng tiền Việt Nam
     public static String dinhDang(long soTien) {
 
         NumberFormat formatter = NumberFormat.getIntegerInstance(

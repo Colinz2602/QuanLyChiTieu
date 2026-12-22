@@ -6,8 +6,6 @@ public class GiaoDich {
     private String ngay;        // yyyy-MM-dd
     private String ghiChu;
     private int danhMucId;
-
-    // Chỉ dùng để hiển thị (lấy từ JOIN), không lưu vào bảng GiaoDich
     private String tenDanhMuc;
     private String bieuTuongDanhMuc;
     private int loai;

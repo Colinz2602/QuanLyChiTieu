@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
+    android:focusableInTouchMode="true"
     tools:context=".ui.giaodich.GiaoDichFragment">
 
     <!-- Tiêu đề màn hình -->
@@ -16,6 +17,84 @@
         android:text="@string/tab_giao_dich"
         android:textSize="26sp"
         android:textStyle="bold" />
+
+    <!-- Bộ lọc tháng và năm -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <!-- Chọn tháng -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:labelFor="@id/spThangGiaoDich"
+                android:text="@string/gd_loc_thang"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spThangGiaoDich"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:spinnerMode="dropdown" />
+
+        </LinearLayout>
+
+        <!-- Chọn năm -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:labelFor="@id/spNamGiaoDich"
+                android:text="@string/gd_loc_nam"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spNamGiaoDich"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:spinnerMode="dropdown" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Ô tìm kiếm giao dịch -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="@string/gd_tim_kiem">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etTimKiemGiaoDich"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:maxLines="1"
+            android:singleLine="true" />
+
+    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- Vùng hiển thị danh sách giao dịch -->
     <FrameLayout
@@ -37,7 +116,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="@string/giao_dich_trong"
+            android:gravity="center"
+            android:padding="16dp"
+            android:text="@string/gd_khong_co_du_lieu"
             android:textColor="@color/chu_phu"
             android:textSize="16sp"
             android:visibility="gone" />

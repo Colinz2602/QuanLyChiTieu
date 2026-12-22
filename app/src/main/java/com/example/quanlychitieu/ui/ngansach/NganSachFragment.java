@@ -1,45 +1,65 @@
 package com.example.quanlychitieu.ui.ngansach;
 
+import android.content.res.ColorStateList;
+import android.database.sqlite.SQLiteException;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.quanlychitieu.R;
+import com.example.quanlychitieu.database.GiaoDichDB;
+import com.example.quanlychitieu.database.NganSachDB;
+import com.example.quanlychitieu.model.NganSach;
 import com.example.quanlychitieu.utils.DateUtils;
+import com.example.quanlychitieu.utils.MoneyUtils;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
 import java.util.List;
-import android.database.sqlite.SQLiteException;
-import android.widget.Toast;
 
-import com.example.quanlychitieu.database.NganSachDB;
-import com.example.quanlychitieu.model.NganSach;
-import com.example.quanlychitieu.utils.MoneyUtils;
-import android.widget.AdapterView;
 public class NganSachFragment extends Fragment {
 
     private Spinner spThangNganSach;
-
     private Spinner spNamNganSach;
 
     private TextView tvHanMucHienTai;
+    private TextView tvDaChiNganSach;
+    private TextView tvConLaiNganSach;
+    private TextView tvTyLeNganSach;
+    private TextView tvTrangThaiNganSach;
 
+    private ProgressBar progressNganSach;
     private TextInputEditText etHanMucNganSach;
-
     private MaterialButton btnLuuNganSach;
 
     private NganSachDB nganSachDB;
-    private int thangDangHienThi = -1;
+    private GiaoDichDB giaoDichDB;
 
+    private ColorStateList mauTrangThaiMacDinh;
+
+    private int thangDangHienThi = -1;
     private int namDangHienThi = -1;
+
+    private static final int MAU_BINH_THUONG =
+            Color.parseColor("#2E7D32");
+
+    private static final int MAU_CANH_BAO =
+            Color.parseColor("#B45309");
+
+    private static final int MAU_VUOT_NGAN_SACH =
+            Color.parseColor("#C62828");
+
     public NganSachFragment() {
         super(R.layout.fragment_ngan_sach);
     }
@@ -53,15 +73,11 @@ public class NganSachFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         anhXa(view);
-
         khoiTaoDatabase();
-
         khoiTaoSpinnerThang();
-
         khoiTaoSpinnerNam();
     }
 
-    // Ánh xạ các thành phần giao diện
     private void anhXa(View view) {
 
         spThangNganSach =
@@ -73,20 +89,43 @@ public class NganSachFragment extends Fragment {
         tvHanMucHienTai =
                 view.findViewById(R.id.tvHanMucHienTai);
 
+        tvDaChiNganSach =
+                view.findViewById(R.id.tvDaChiNganSach);
+
+        tvConLaiNganSach =
+                view.findViewById(R.id.tvConLaiNganSach);
+
+        tvTyLeNganSach =
+                view.findViewById(R.id.tvTyLeNganSach);
+
+        tvTrangThaiNganSach =
+                view.findViewById(R.id.tvTrangThaiNganSach);
+
+        progressNganSach =
+                view.findViewById(R.id.progressNganSach);
+
         etHanMucNganSach =
                 view.findViewById(R.id.etHanMucNganSach);
 
         btnLuuNganSach =
                 view.findViewById(R.id.btnLuuNganSach);
+
+        mauTrangThaiMacDinh =
+                tvTrangThaiNganSach.getTextColors();
     }
 
-    // Khởi tạo Spinner tháng
+    private void khoiTaoDatabase() {
+
+        nganSachDB = new NganSachDB(requireContext());
+
+        giaoDichDB = new GiaoDichDB(requireContext());
+    }
+
     private void khoiTaoSpinnerThang() {
 
         List<Integer> danhSachThang = new ArrayList<>();
 
         for (int thang = 1; thang <= 12; thang++) {
-
             danhSachThang.add(thang);
         }
 
@@ -103,13 +142,11 @@ public class NganSachFragment extends Fragment {
 
         spThangNganSach.setAdapter(adapter);
 
-        // Mặc định chọn tháng hiện tại
         spThangNganSach.setSelection(
                 DateUtils.thangHienTai() - 1
         );
     }
 
-    // Khởi tạo Spinner năm
     private void khoiTaoSpinnerNam() {
 
         List<Integer> danhSachNam = new ArrayList<>();
@@ -140,93 +177,43 @@ public class NganSachFragment extends Fragment {
 
         spNamNganSach.setAdapter(adapter);
 
-        // Mặc định chọn năm hiện tại
         spNamNganSach.setSelection(
                 namHienTai - namBatDau
         );
     }
 
-    // Lấy tháng đang chọn
     private int layThangDaChon() {
 
         Object selectedItem =
                 spThangNganSach.getSelectedItem();
 
         if (selectedItem instanceof Integer) {
-
             return (Integer) selectedItem;
         }
 
         return DateUtils.thangHienTai();
     }
 
-    // Lấy năm đang chọn
     private int layNamDaChon() {
 
         Object selectedItem =
                 spNamNganSach.getSelectedItem();
 
         if (selectedItem instanceof Integer) {
-
             return (Integer) selectedItem;
         }
 
         return DateUtils.namHienTai();
     }
 
-    @Override
-    public void onDestroyView() {
-
-        // Giải phóng Listener
-        if (spThangNganSach != null) {
-
-            spThangNganSach.setOnItemSelectedListener(null);
-        }
-
-        if (spNamNganSach != null) {
-
-            spNamNganSach.setOnItemSelectedListener(null);
-        }
-
-        if (btnLuuNganSach != null) {
-
-            btnLuuNganSach.setOnClickListener(null);
-        }
-
-        spThangNganSach = null;
-
-        spNamNganSach = null;
-
-        tvHanMucHienTai = null;
-
-        etHanMucNganSach = null;
-
-        btnLuuNganSach = null;
-
-        nganSachDB = null;
-
-        thangDangHienThi = -1;
-
-        namDangHienThi = -1;
-
-        super.onDestroyView();
-    }
-
-    private void khoiTaoDatabase() {
-
-        nganSachDB = new NganSachDB(requireContext());
-    }
-
     private void khoiTaoSuKien() {
 
-        // Kích hoạt nút Lưu ngân sách
         btnLuuNganSach.setEnabled(true);
 
         btnLuuNganSach.setOnClickListener(
                 v -> luuNganSach()
         );
 
-        // Listener dùng chung cho Spinner tháng và năm
         AdapterView.OnItemSelectedListener listener =
                 new AdapterView.OnItemSelectedListener() {
 
@@ -253,9 +240,69 @@ public class NganSachFragment extends Fragment {
         spNamNganSach.setOnItemSelectedListener(listener);
     }
 
+    @Override
+    public void onViewStateRestored(
+            @Nullable Bundle savedInstanceState
+    ) {
+
+        super.onViewStateRestored(savedInstanceState);
+
+        thangDangHienThi = layThangDaChon();
+
+        namDangHienThi = layNamDaChon();
+
+        khoiTaoSuKien();
+    }
+
+    @Override
+    public void onResume() {
+
+        super.onResume();
+
+        if (nganSachDB != null && giaoDichDB != null) {
+            taiNganSach();
+        }
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+
+        super.onHiddenChanged(hidden);
+
+        if (!hidden
+                && isResumed()
+                && nganSachDB != null
+                && giaoDichDB != null) {
+
+            taiNganSach();
+        }
+    }
+
+    private void capNhatKhiDoiKy() {
+
+        int thang = layThangDaChon();
+
+        int nam = layNamDaChon();
+
+        if (thang == thangDangHienThi
+                && nam == namDangHienThi) {
+
+            return;
+        }
+
+        thangDangHienThi = thang;
+
+        namDangHienThi = nam;
+
+        etHanMucNganSach.setText("");
+
+        etHanMucNganSach.setError(null);
+
+        taiNganSach();
+    }
+
     private void luuNganSach() {
 
-        // Lấy hạn mức người dùng nhập
         String hanMucNhap =
                 etHanMucNganSach.getText() == null
                         ? ""
@@ -292,7 +339,6 @@ public class NganSachFragment extends Fragment {
             return;
         }
 
-        // Hạn mức phải lớn hơn 0
         if (hanMuc <= 0) {
 
             etHanMucNganSach.setError(
@@ -304,12 +350,10 @@ public class NganSachFragment extends Fragment {
             return;
         }
 
-        // Lấy tháng và năm được chọn
         int thang = layThangDaChon();
 
         int nam = layNamDaChon();
 
-        // Tạo ngân sách tổng
         NganSach nganSach = new NganSach(
                 0,
                 thang,
@@ -318,7 +362,6 @@ public class NganSachFragment extends Fragment {
                 null
         );
 
-        // Ngăn nhấn Lưu liên tục
         btnLuuNganSach.setEnabled(false);
 
         boolean thanhCong;
@@ -345,11 +388,11 @@ public class NganSachFragment extends Fragment {
             return;
         }
 
-        // Tải lại hạn mức thực tế từ SQLite
-        taiNganSach();
-
-        // Xóa nội dung ô nhập
         etHanMucNganSach.setText("");
+
+        etHanMucNganSach.setError(null);
+
+        taiNganSach();
 
         Toast.makeText(
                 requireContext(),
@@ -357,48 +400,6 @@ public class NganSachFragment extends Fragment {
                 Toast.LENGTH_SHORT
         ).show();
     }
-    @Override
-    public void onViewStateRestored(
-            @Nullable Bundle savedInstanceState
-    ) {
-
-        super.onViewStateRestored(savedInstanceState);
-
-        thangDangHienThi = layThangDaChon();
-
-        namDangHienThi = layNamDaChon();
-
-        khoiTaoSuKien();
-
-        taiNganSach();
-    }
-
-    private void capNhatKhiDoiKy() {
-
-        int thang = layThangDaChon();
-
-        int nam = layNamDaChon();
-
-        // Không tải lại nếu tháng và năm không thay đổi
-        if (thang == thangDangHienThi
-                && nam == namDangHienThi) {
-
-            return;
-        }
-
-        thangDangHienThi = thang;
-
-        namDangHienThi = nam;
-
-        // Xóa hạn mức đang nhập của kỳ trước
-        etHanMucNganSach.setText("");
-
-        etHanMucNganSach.setError(null);
-
-        // Tải ngân sách của tháng/năm mới
-        taiNganSach();
-    }
-
     private void taiNganSach() {
 
         int thang = layThangDaChon();
@@ -407,39 +408,225 @@ public class NganSachFragment extends Fragment {
 
         NganSach nganSach;
 
+        long tongChi;
+
         try {
 
-            // null tương ứng với ngân sách tổng
             nganSach = nganSachDB.getByThang(
                     thang,
                     nam,
                     null
             );
 
+            tongChi = giaoDichDB.tongTheoLoai(
+                    0,
+                    thang,
+                    nam
+            );
+
         } catch (SQLiteException e) {
 
-            tvHanMucHienTai.setText(
-                    R.string.loi_tai_ngan_sach
-            );
+            hienThiLoiTaiDuLieu();
 
             return;
         }
 
+        tvDaChiNganSach.setText(
+                getString(
+                        R.string.ns_da_chi,
+                        MoneyUtils.dinhDang(tongChi)
+                )
+        );
+
         if (nganSach == null) {
 
-            // Tháng này chưa được đặt ngân sách
-            tvHanMucHienTai.setText(
-                    R.string.chua_dat_ngan_sach
+            hienThiChuaDatNganSach();
+
+            return;
+        }
+
+        long hanMuc = nganSach.getHanMuc();
+
+        tvHanMucHienTai.setText(
+                MoneyUtils.dinhDang(hanMuc)
+        );
+
+        capNhatTienDoNganSach(hanMuc, tongChi);
+    }
+
+    private void hienThiChuaDatNganSach() {
+
+        tvHanMucHienTai.setText(
+                R.string.chua_dat_ngan_sach
+        );
+
+        tvConLaiNganSach.setText(
+                R.string.ns_con_lai_trong
+        );
+
+        tvTyLeNganSach.setText(
+                R.string.ns_ty_le_trong
+        );
+
+        progressNganSach.setProgress(0);
+
+        progressNganSach.setVisibility(View.GONE);
+
+        tvTrangThaiNganSach.setText(
+                R.string.ns_trang_thai_chua_dat
+        );
+
+        tvTrangThaiNganSach.setTextColor(
+                mauTrangThaiMacDinh
+        );
+    }
+
+    private void capNhatTienDoNganSach(
+            long hanMuc,
+            long tongChi
+    ) {
+
+        long conLai = Math.max(0L, hanMuc - tongChi);
+
+        tvConLaiNganSach.setText(
+                getString(
+                        R.string.ns_con_lai,
+                        MoneyUtils.dinhDang(conLai)
+                )
+        );
+
+        double tyLe = tongChi * 100.0 / hanMuc;
+
+        tvTyLeNganSach.setText(
+                getString(R.string.ns_ty_le, tyLe)
+        );
+
+        int tienDo = (int) Math.min(100, tyLe);
+
+        progressNganSach.setVisibility(View.VISIBLE);
+
+        progressNganSach.setProgress(tienDo);
+
+        long nguongCanhBao = hanMuc - hanMuc / 5;
+
+        if (tongChi > hanMuc) {
+
+            long soTienVuot = tongChi - hanMuc;
+
+            progressNganSach.setProgressTintList(
+                    ColorStateList.valueOf(
+                            MAU_VUOT_NGAN_SACH
+                    )
+            );
+
+            tvTrangThaiNganSach.setTextColor(
+                    MAU_VUOT_NGAN_SACH
+            );
+
+            tvTrangThaiNganSach.setText(
+                    getString(
+                            R.string.ns_trang_thai_vuot,
+                            MoneyUtils.dinhDang(soTienVuot)
+                    )
+            );
+
+        } else if (tongChi >= nguongCanhBao) {
+
+            progressNganSach.setProgressTintList(
+                    ColorStateList.valueOf(MAU_CANH_BAO)
+            );
+
+            tvTrangThaiNganSach.setTextColor(
+                    MAU_CANH_BAO
+            );
+
+            tvTrangThaiNganSach.setText(
+                    R.string.ns_trang_thai_canh_bao
             );
 
         } else {
 
-            // Hiển thị hạn mức đã lưu trong SQLite
-            tvHanMucHienTai.setText(
-                    MoneyUtils.dinhDang(
-                            nganSach.getHanMuc()
-                    )
+            progressNganSach.setProgressTintList(
+                    ColorStateList.valueOf(MAU_BINH_THUONG)
+            );
+
+            tvTrangThaiNganSach.setTextColor(
+                    MAU_BINH_THUONG
+            );
+
+            tvTrangThaiNganSach.setText(
+                    R.string.ns_trang_thai_binh_thuong
             );
         }
+    }
+
+    private void hienThiLoiTaiDuLieu() {
+
+        tvHanMucHienTai.setText(
+                R.string.loi_tai_ngan_sach
+        );
+
+        tvDaChiNganSach.setText(
+                R.string.ns_da_chi_trong
+        );
+
+        tvConLaiNganSach.setText(
+                R.string.ns_con_lai_trong
+        );
+
+        tvTyLeNganSach.setText(
+                R.string.ns_ty_le_trong
+        );
+
+        progressNganSach.setProgress(0);
+
+        progressNganSach.setVisibility(View.GONE);
+
+        tvTrangThaiNganSach.setText(
+                R.string.ns_trang_thai_loi
+        );
+
+        tvTrangThaiNganSach.setTextColor(
+                mauTrangThaiMacDinh
+        );
+    }
+
+    @Override
+    public void onDestroyView() {
+
+        if (spThangNganSach != null) {
+            spThangNganSach.setOnItemSelectedListener(null);
+        }
+
+        if (spNamNganSach != null) {
+            spNamNganSach.setOnItemSelectedListener(null);
+        }
+
+        if (btnLuuNganSach != null) {
+            btnLuuNganSach.setOnClickListener(null);
+        }
+
+        spThangNganSach = null;
+        spNamNganSach = null;
+
+        tvHanMucHienTai = null;
+        tvDaChiNganSach = null;
+        tvConLaiNganSach = null;
+        tvTyLeNganSach = null;
+        tvTrangThaiNganSach = null;
+
+        progressNganSach = null;
+        etHanMucNganSach = null;
+        btnLuuNganSach = null;
+
+        nganSachDB = null;
+        giaoDichDB = null;
+
+        mauTrangThaiMacDinh = null;
+
+        thangDangHienThi = -1;
+        namDangHienThi = -1;
+
+        super.onDestroyView();
     }
 }

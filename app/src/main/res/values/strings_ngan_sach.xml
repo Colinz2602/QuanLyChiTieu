@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="ns_da_chi">Đã chi: %1$s</string>
+    <string name="ns_con_lai">Còn lại: %1$s</string>
+    <string name="ns_ty_le">Tỷ lệ sử dụng: %1$.1f%%</string>
+
+    <string name="ns_da_chi_trong">Đã chi: —</string>
+    <string name="ns_con_lai_trong">Còn lại: —</string>
+    <string name="ns_ty_le_trong">Tỷ lệ sử dụng: —</string>
+
+    <string name="ns_trang_thai_binh_thuong">Trong mức ngân sách an toàn</string>
+    <string name="ns_trang_thai_canh_bao">Cảnh báo: Bạn sắp hết hoặc đã dùng hết ngân sách!</string>
+    <string name="ns_trang_thai_vuot">Cảnh báo: Bạn đã vượt ngân sách %1$s!</string>
+    <string name="ns_trang_thai_chua_dat">Hãy đặt ngân sách để theo dõi mức sử dụng.</string>
+    <string name="ns_trang_thai_loi">Không thể tải dữ liệu ngân sách.</string>
+
+</resources>

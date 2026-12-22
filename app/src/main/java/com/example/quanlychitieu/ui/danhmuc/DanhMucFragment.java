@@ -107,12 +107,10 @@ public class DanhMucFragment extends Fragment {
 
     private void khoiTaoSuKien() {
 
-        // Sự kiện lọc danh mục
         rgLoaiDanhMuc.setOnCheckedChangeListener(
                 (group, checkedId) -> taiDanhSachDanhMuc()
         );
 
-        // Kích hoạt nút Thêm danh mục
         btnThemDanhMuc.setEnabled(true);
 
         btnThemDanhMuc.setOnClickListener(
@@ -160,7 +158,6 @@ public class DanhMucFragment extends Fragment {
         }
     }
 
-    // Hiển thị Dialog thêm danh mục
     private void hienThiDialogDanhMuc(
             @Nullable DanhMuc danhMucCu
     ) {
@@ -180,17 +177,14 @@ public class DanhMucFragment extends Fragment {
 
         if (dangSua) {
 
-            // Hiển thị dữ liệu hiện tại
             etTenDanhMuc.setText(danhMucCu.getTen());
 
-            // Chọn đúng loại danh mục cũ
             if (danhMucCu.getLoai() == DanhMuc.LOAI_THU) {
                 rgLoaiDialog.check(R.id.rbDialogThu);
             } else {
                 rgLoaiDialog.check(R.id.rbDialogChi);
             }
 
-            // Không đổi loại nếu danh mục đang có giao dịch
             if (danhMucDB.coGiaoDich(danhMucCu.getId())) {
 
                 dialogView.findViewById(R.id.rbDialogThu)
@@ -202,7 +196,6 @@ public class DanhMucFragment extends Fragment {
 
         } else {
 
-            // Chế độ thêm: chọn loại theo bộ lọc hiện tại
             if (rgLoaiDanhMuc.getCheckedRadioButtonId()
                     == R.id.rbThu) {
 
@@ -237,7 +230,6 @@ public class DanhMucFragment extends Fragment {
 
         dialog.show();
 
-        // Xử lý nút Lưu
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(v -> {
 
@@ -246,7 +238,6 @@ public class DanhMucFragment extends Fragment {
                             : etTenDanhMuc.getText()
                             .toString().trim();
 
-                    // Kiểm tra tên danh mục
                     if (ten.isEmpty()) {
 
                         etTenDanhMuc.setError(
@@ -258,14 +249,12 @@ public class DanhMucFragment extends Fragment {
                         return;
                     }
 
-                    // Xác định loại danh mục
                     int loai =
                             rgLoaiDialog.getCheckedRadioButtonId()
                                     == R.id.rbDialogThu
                                     ? DanhMuc.LOAI_THU
                                     : DanhMuc.LOAI_CHI;
 
-                    // Bảo vệ loại của giao dịch đã tồn tại
                     if (dangSua
                             && loai != danhMucCu.getLoai()
                             && danhMucDB.coGiaoDich(
@@ -281,7 +270,6 @@ public class DanhMucFragment extends Fragment {
                         return;
                     }
 
-                    // Giữ nguyên ID khi sửa
                     int id = dangSua
                             ? danhMucCu.getId()
                             : 0;
@@ -297,13 +285,11 @@ public class DanhMucFragment extends Fragment {
 
                     if (dangSua) {
 
-                        // Cập nhật danh mục hiện tại
                         thanhCong =
                                 danhMucDB.update(danhMuc) > 0;
 
                     } else {
 
-                        // Thêm danh mục mới
                         thanhCong =
                                 danhMucDB.insert(danhMuc) != -1;
                     }
@@ -333,7 +319,6 @@ public class DanhMucFragment extends Fragment {
                 });
     }
 
-    // Cập nhật danh sách sau khi lưu thành công
     private void capNhatSauKhiLuu(int loai) {
 
         int checkedId =
@@ -356,7 +341,6 @@ public class DanhMucFragment extends Fragment {
     }
     private void hienThiDialogXoaDanhMuc(DanhMuc danhMuc) {
 
-        // Chặn xóa danh mục đang được sử dụng
         if (danhMucDB.coGiaoDich(danhMuc.getId())) {
 
             Toast.makeText(
@@ -368,7 +352,6 @@ public class DanhMucFragment extends Fragment {
             return;
         }
 
-        // Hiển thị Dialog xác nhận
         AlertDialog dialog =
                 new MaterialAlertDialogBuilder(requireContext())
                         .setTitle(R.string.xoa)
@@ -434,7 +417,6 @@ public class DanhMucFragment extends Fragment {
 
         } catch (SQLiteConstraintException e) {
 
-            // Khóa ngoại ngăn xóa danh mục đang được sử dụng
             ketQua = -1;
 
         } catch (SQLiteException e) {
@@ -450,19 +432,16 @@ public class DanhMucFragment extends Fragment {
 
         if (ketQua > 0) {
 
-            // Xóa thành công
             Toast.makeText(
                     requireContext(),
                     R.string.xoa_danh_muc_thanh_cong,
                     Toast.LENGTH_SHORT
             ).show();
 
-            // Cập nhật lại danh sách theo bộ lọc hiện tại
             taiDanhSachDanhMuc();
 
         } else if (ketQua == -1) {
 
-            // Danh mục đang được giao dịch sử dụng
             Toast.makeText(
                     requireContext(),
                     R.string.loi_danh_muc_dang_dung,
@@ -471,7 +450,6 @@ public class DanhMucFragment extends Fragment {
 
         } else {
 
-            // Không tìm thấy danh mục cần xóa
             Toast.makeText(
                     requireContext(),
                     R.string.loi_xoa_danh_muc,
