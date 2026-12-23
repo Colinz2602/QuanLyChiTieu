@@ -6,8 +6,8 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
-    private static final String DB_NAME = "chitieu.db";
-    private static final int DB_VERSION = 1;
+
+    private static final int DB_VERSION = 2;
 
     public static final String T_DANHMUC = "DanhMuc";
     public static final String DM_ID = "id";
@@ -29,17 +29,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String NS_HANMUC = "han_muc";
     public static final String NS_DANHMUC_ID = "danh_muc_id";
 
-    private static DatabaseHelper instance;
+    private static final java.util.Map<String,DatabaseHelper> stores=new java.util.HashMap<>();
 
-    public static synchronized DatabaseHelper getInstance(Context context) {
-        if (instance == null) {
-            instance = new DatabaseHelper(context.getApplicationContext());
-        }
-        return instance;
+    public static DatabaseHelper getInstance(Context context) {
+        return forFile(context,com.example.quanlychitieu.ui.LocalAccount.database());
     }
 
-    private DatabaseHelper(Context context) {
-        super(context, DB_NAME, null, DB_VERSION);
+    public static synchronized DatabaseHelper forFile(Context context,String file) {
+        if(!file.equals(com.example.quanlychitieu.ui.LocalAccount.DEMO_DB) && !file.equals("chitieu.db") && !file.matches("account_[0-9a-f-]{36}[.]db"))
+            throw new IllegalArgumentException("Tên sổ không hợp lệ");
+        DatabaseHelper helper=stores.get(file);
+        if(helper==null){
+            helper=new DatabaseHelper(context.getApplicationContext(),file);
+            stores.put(file,helper);
+        }
+        return helper;
+    }
+
+    private DatabaseHelper(Context context,String file) {
+        super(context,file,null,DB_VERSION);
     }
 
     @Override
@@ -83,35 +91,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         );
 
         seedDanhMuc(db);
-    }
-
-    private void seedDanhMuc(SQLiteDatabase db) {
-        db.execSQL(
-                "INSERT INTO " + T_DANHMUC + " (" + DM_TEN + ", " + DM_LOAI + ", " + DM_ICON + ") VALUES " +
-                        "('Ăn uống', 0, '🍜'), ('Tiền trọ', 0, '🏠'), ('Học phí', 0, '🎓'), " +
-                        "('Đi lại', 0, '🚌'), ('Giải trí', 0, '🎮'), ('Mua sắm', 0, '🛍'), " +
-                        "('Sách vở', 0, '📚'), ('Khác (chi)', 0, '💸'), " +
-                        "('Tiền gia đình gửi', 1, '👪'), ('Lương làm thêm', 1, '💼'), " +
-                        "('Học bổng', 1, '🏅'), ('Khác (thu)', 1, '💰')"
-        );
-    }
-
-    @Override
-    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + T_NGANSACH);
-        db.execSQL("DROP TABLE IF EXISTS " + T_GIAODICH);
-        db.execSQL("DROP TABLE IF EXISTS " + T_DANHMUC);
-        onCreate(db);
-    }
-
-    @Override
-    public void onOpen(SQLiteDatabase db) {
-        super.onOpen(db);
-
-        if (db.isReadOnly()) {
-            return;
+        v2(db);
+        if (com.example.quanlychitieu.ui.LocalAccount.DEMO_DB.equals(getDatabaseName())) {
+            seedDemo(db);
         }
+    }
 
+    // SQLiteOpenHelper gọi onCreate trong transaction và chỉ khi tạo tệp lần đầu.
+    private void seedDemo(SQLiteDatabase db) {
         Object[][] duLieuMau = {
                 {3000000L, "2026-11-01", "Tiền sinh hoạt tháng 11", "Tiền gia đình gửi"},
                 {1200000L, "2026-11-02", "Tiền phòng tháng 11", "Tiền trọ"},
@@ -130,41 +117,39 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 {100000L, "2026-12-20", "In tài liệu và chi phí khác", "Khác (chi)"}
         };
 
-        db.beginTransaction();
-
-        try {
-            for (Object[] gd : duLieuMau) {
-                db.execSQL(
-                        "INSERT INTO GiaoDich " +
-                                "(so_tien, ngay, ghi_chu, danh_muc_id) " +
-                                "SELECT ?, ?, ?, d.id FROM DanhMuc d " +
-                                "WHERE d.ten = ? AND NOT EXISTS (" +
-                                "SELECT 1 FROM GiaoDich g " +
-                                "WHERE g.so_tien = ? AND g.ngay = ? " +
-                                "AND g.ghi_chu = ? AND g.danh_muc_id = d.id)",
-                        new Object[]{
-                                gd[0], gd[1], gd[2], gd[3],
-                                gd[0], gd[1], gd[2]
-                        }
-                );
-            }
-
-            for (int thang : new int[]{11, 12}) {
-                db.execSQL(
-                        "INSERT INTO NganSach " +
-                                "(thang, nam, han_muc, danh_muc_id) " +
-                                "SELECT ?, 2026, 3000000, NULL " +
-                                "WHERE NOT EXISTS (" +
-                                "SELECT 1 FROM NganSach " +
-                                "WHERE thang = ? AND nam = 2026 " +
-                                "AND danh_muc_id IS NULL)",
-                        new Object[]{thang, thang}
-                );
-            }
-
-            db.setTransactionSuccessful();
-        } finally {
-            db.endTransaction();
+        for(Object[] item:duLieuMau){
+            db.execSQL("INSERT INTO GiaoDich(so_tien,ngay,ghi_chu,danh_muc_id,vi_id) VALUES(?,?,?,(SELECT id FROM DanhMuc WHERE ten=?),1)",item);
         }
+        for(int month:new int[]{11,12}){
+            db.execSQL("INSERT INTO NganSach(thang,nam,han_muc,danh_muc_id) VALUES(?,2026,3000000,NULL)",new Object[]{month});
+        }
+    }
+
+    private void seedDanhMuc(SQLiteDatabase db) {
+        db.execSQL(
+                "INSERT INTO " + T_DANHMUC + " (" + DM_TEN + ", " + DM_LOAI + ", " + DM_ICON + ") VALUES " +
+                        "('Ăn uống', 0, '🍜'), ('Tiền trọ', 0, '🏠'), ('Học phí', 0, '🎓'), " +
+                        "('Đi lại', 0, '🚌'), ('Giải trí', 0, '🎮'), ('Mua sắm', 0, '🛍'), " +
+                        "('Sách vở', 0, '📚'), ('Khác (chi)', 0, '💸'), " +
+                        "('Tiền gia đình gửi', 1, '👪'), ('Lương làm thêm', 1, '💼'), " +
+                        "('Học bổng', 1, '🏅'), ('Khác (thu)', 1, '💰')"
+        );
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        if (oldVersion < 2) v2(db);
+    }
+
+    private void v2(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE Vi(id INTEGER PRIMARY KEY,ten TEXT UNIQUE NOT NULL,dau INTEGER NOT NULL)");
+        db.execSQL("INSERT INTO Vi VALUES(1,'Tiền mặt',0)");
+        db.execSQL("ALTER TABLE GiaoDich ADD COLUMN vi_id INTEGER REFERENCES Vi(id)");
+        db.execSQL("UPDATE GiaoDich SET vi_id=1");
+        db.execSQL("CREATE TABLE Chuyen(id INTEGER PRIMARY KEY,tu INTEGER NOT NULL REFERENCES Vi(id),den INTEGER NOT NULL REFERENCES Vi(id),tien INTEGER NOT NULL CHECK(tien>0),ngay TEXT NOT NULL,CHECK(tu<>den))");
+        db.execSQL("CREATE TABLE Muc(id INTEGER PRIMARY KEY,ten TEXT NOT NULL,dich INTEGER NOT NULL CHECK(dich>0),han TEXT NOT NULL)");
+        db.execSQL("CREATE TABLE Gop(id INTEGER PRIMARY KEY,muc INTEGER NOT NULL REFERENCES Muc(id),vi INTEGER NOT NULL REFERENCES Vi(id),tien INTEGER NOT NULL CHECK(tien<>0),ngay TEXT NOT NULL)");
+        db.execSQL("CREATE TABLE Lich(id INTEGER PRIMARY KEY,ten TEXT NOT NULL,dm INTEGER NOT NULL REFERENCES DanhMuc(id),vi INTEGER NOT NULL REFERENCES Vi(id),tien INTEGER NOT NULL CHECK(tien>0),ky INTEGER NOT NULL CHECK(ky BETWEEN 0 AND 2),lan TEXT NOT NULL,goc INTEGER NOT NULL CHECK(goc BETWEEN 1 AND 31))");
+        db.execSQL("CREATE VIEW SoDu AS SELECT v.id,v.ten,v.dau+ifnull((SELECT sum(CASE d.loai WHEN 1 THEN g.so_tien ELSE -g.so_tien END) FROM GiaoDich g JOIN DanhMuc d ON d.id=g.danh_muc_id WHERE g.vi_id=v.id),0)+ifnull((SELECT sum(tien) FROM Chuyen WHERE den=v.id),0)-ifnull((SELECT sum(tien) FROM Chuyen WHERE tu=v.id),0)-ifnull((SELECT sum(tien) FROM Gop WHERE vi=v.id),0) AS du FROM Vi v");
     }
 }

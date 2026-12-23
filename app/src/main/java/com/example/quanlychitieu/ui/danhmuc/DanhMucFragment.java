@@ -49,6 +49,8 @@ public class DanhMucFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         anhXa(view);
+        view.findViewById(R.id.goBack).setOnClickListener(v ->
+                requireActivity().getOnBackPressedDispatcher().onBackPressed());
         khoiTaoDatabase();
         khoiTaoRecyclerView();
     }

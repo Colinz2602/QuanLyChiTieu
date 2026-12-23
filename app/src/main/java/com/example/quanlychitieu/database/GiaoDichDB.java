@@ -21,6 +21,7 @@ public class GiaoDichDB {
     public long insert(GiaoDich gd) {
         SQLiteDatabase db = helper.getWritableDatabase();
         ContentValues v = new ContentValues();
+        v.put("vi_id", gd.viId);
         v.put(DatabaseHelper.GD_SOTIEN, gd.getSoTien());
         v.put(DatabaseHelper.GD_NGAY, gd.getNgay());
         v.put(DatabaseHelper.GD_GHICHU, gd.getGhiChu());
@@ -33,7 +34,7 @@ public class GiaoDichDB {
         SQLiteDatabase db = helper.getReadableDatabase();
         String sql =
                 "SELECT g.id, g.so_tien, g.ngay, g.ghi_chu, g.danh_muc_id, " +
-                        "       d.ten AS ten_dm, d.bieu_tuong AS icon_dm, d.loai AS loai_dm " +
+                        "       d.ten AS ten_dm, d.bieu_tuong AS icon_dm, d.loai AS loai_dm, g.vi_id, (SELECT ten FROM Vi WHERE id=g.vi_id) " +
                         "FROM GiaoDich g JOIN DanhMuc d ON g.danh_muc_id = d.id " +
                         "WHERE strftime('%m', g.ngay) = ? AND strftime('%Y', g.ngay) = ? " +
                         "ORDER BY g.ngay DESC, g.id DESC";
@@ -50,6 +51,7 @@ public class GiaoDichDB {
                 gd.setTenDanhMuc(c.getString(5));
                 gd.setBieuTuongDanhMuc(c.getString(6));
                 gd.setLoai(c.getInt(7));
+                gd.viId = c.getLong(8); gd.tenVi = c.getString(9);
                 ds.add(gd);
             }
         }
@@ -65,7 +67,7 @@ public class GiaoDichDB {
         String sql =
                 "SELECT g.id, g.so_tien, g.ngay, g.ghi_chu, " +
                         "g.danh_muc_id, d.ten AS ten_dm, " +
-                        "d.bieu_tuong AS icon_dm, d.loai AS loai_dm " +
+                        "d.bieu_tuong AS icon_dm, d.loai AS loai_dm, g.vi_id, (SELECT ten FROM Vi WHERE id=g.vi_id) " +
                         "FROM GiaoDich g " +
                         "JOIN DanhMuc d ON g.danh_muc_id = d.id " +
                         "ORDER BY g.ngay DESC, g.id DESC";
@@ -87,6 +89,7 @@ public class GiaoDichDB {
                 gd.setBieuTuongDanhMuc(c.getString(6));
 
                 gd.setLoai(c.getInt(7));
+                gd.viId = c.getLong(8); gd.tenVi = c.getString(9);
 
                 ds.add(gd);
             }
@@ -101,7 +104,7 @@ public class GiaoDichDB {
         String sql =
                 "SELECT g.id, g.so_tien, g.ngay, g.ghi_chu, " +
                         "g.danh_muc_id, d.ten AS ten_dm, " +
-                        "d.bieu_tuong AS icon_dm, d.loai AS loai_dm " +
+                        "d.bieu_tuong AS icon_dm, d.loai AS loai_dm, g.vi_id, (SELECT ten FROM Vi WHERE id=g.vi_id) " +
                         "FROM GiaoDich g " +
                         "JOIN DanhMuc d ON g.danh_muc_id = d.id " +
                         "WHERE g.id = ? LIMIT 1";
@@ -127,6 +130,7 @@ public class GiaoDichDB {
                 gd.setBieuTuongDanhMuc(c.getString(6));
 
                 gd.setLoai(c.getInt(7));
+                gd.viId = c.getLong(8); gd.tenVi = c.getString(9);
 
                 return gd;
             }
@@ -139,6 +143,7 @@ public class GiaoDichDB {
         SQLiteDatabase db = helper.getWritableDatabase();
 
         ContentValues v = new ContentValues();
+        v.put("vi_id", gd.viId);
 
         v.put(
                 DatabaseHelper.GD_SOTIEN,

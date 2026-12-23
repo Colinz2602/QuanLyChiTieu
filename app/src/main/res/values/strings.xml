@@ -70,9 +70,9 @@
     <string name="tq_thang">Tháng</string>
     <string name="tq_nam">Năm</string>
 
-    <string name="tq_so_du">Số dư trong tháng: %1$s</string>
-    <string name="tq_tong_thu">Tổng thu: %1$s</string>
-    <string name="tq_tong_chi">Tổng chi: %1$s</string>
+    <string name="tq_so_du">%1$s</string>
+    <string name="tq_tong_thu">%1$s</string>
+    <string name="tq_tong_chi">%1$s</string>
 
     <string name="tq_ngan_sach">Ngân sách tháng</string>
     <string name="tq_han_muc">Hạn mức: %1$s</string>

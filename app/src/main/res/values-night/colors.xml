@@ -1,0 +1,17 @@
+<resources>
+    <color name="primary">#85AAFF</color>
+    <color name="primary_dark">#112B91</color>
+    <color name="thu">#63EAC3</color>
+    <color name="chi">#FF969D</color>
+    <color name="canh_bao">#FFD58B</color>
+    <color name="an_toan">#63EAC3</color>
+    <color name="vuot_muc">#FF969D</color>
+    <color name="nen">#232C34</color>
+    <color name="chu_phu">#B2BFCA</color>
+    <color name="ink">#F7F9FC</color>
+    <color name="panel">#101D28</color>
+    <color name="line">#344451</color>
+    <color name="soft">#374854</color>
+    <color name="field">#1D2B37</color>
+    <color name="on_action">#FFFFFF</color>
+</resources>

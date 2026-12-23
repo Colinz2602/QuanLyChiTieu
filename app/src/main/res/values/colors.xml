@@ -1,14 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="primary">#1E88E5</color>
-    <color name="primary_dark">#1565C0</color>
-    <color name="thu">#2E7D32</color>          <!-- khoản thu: xanh lá -->
-    <color name="chi">#C62828</color>          <!-- khoản chi: đỏ -->
-    <color name="canh_bao">#F9A825</color>     <!-- 80% - 100% ngân sách -->
-    <color name="an_toan">#43A047</color>      <!-- dưới 80% -->
-    <color name="vuot_muc">#D32F2F</color>     <!-- vượt 100% -->
-    <color name="nen">#F5F5F5</color>
-    <color name="chu_phu">#757575</color>
+    <color name="primary">#1638F5</color>
+    <color name="primary_dark">#112B91</color>
+    <color name="thu">#00785F</color>
+    <color name="chi">#BC3453</color>
+    <color name="canh_bao">#A75109</color>
+    <color name="an_toan">#00785F</color>
+    <color name="vuot_muc">#BC3453</color>
+    <color name="nen">#F4F6F8</color>
+    <color name="chu_phu">#637184</color>
+    <color name="ink">#242F39</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="line">#E5E9EE</color>
+    <color name="soft">#EBEEF1</color>
+    <color name="field">#FFFFFF</color>
+    <color name="on_action">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+<color name="cobalt">#203FFE</color>
 </resources>

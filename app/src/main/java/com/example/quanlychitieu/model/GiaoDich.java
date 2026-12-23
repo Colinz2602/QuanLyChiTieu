@@ -1,6 +1,8 @@
 package com.example.quanlychitieu.model;
 
 public class GiaoDich {
+    public long viId = 1;
+    public String tenVi = "";
     private int id;
     private long soTien;
     private String ngay;        // yyyy-MM-dd

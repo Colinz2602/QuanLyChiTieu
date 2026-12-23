@@ -64,6 +64,8 @@ public class GiaoDichFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         anhXa(view);
+        view.findViewById(R.id.goBack).setOnClickListener(v ->
+                requireActivity().getOnBackPressedDispatcher().onBackPressed());
 
         khoiTaoDatabase();
 
@@ -150,7 +152,7 @@ public class GiaoDichFragment extends Fragment {
         spThangGiaoDich.setAdapter(adapter);
 
         spThangGiaoDich.setSelection(
-                DateUtils.thangHienTai() - 1
+                (com.example.quanlychitieu.ui.LocalAccount.isDemo() ? 12 : DateUtils.thangHienTai()) - 1
         );
     }
 
@@ -158,7 +160,7 @@ public class GiaoDichFragment extends Fragment {
 
         List<Integer> danhSachNam = new ArrayList<>();
 
-        int namHienTai = DateUtils.namHienTai();
+        int namHienTai = com.example.quanlychitieu.ui.LocalAccount.isDemo() ? 2026 : DateUtils.namHienTai();
 
         int namBatDau = namHienTai - 5;
 

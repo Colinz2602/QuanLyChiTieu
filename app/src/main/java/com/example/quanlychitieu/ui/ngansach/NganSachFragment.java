@@ -51,15 +51,6 @@ public class NganSachFragment extends Fragment {
     private int thangDangHienThi = -1;
     private int namDangHienThi = -1;
 
-    private static final int MAU_BINH_THUONG =
-            Color.parseColor("#2E7D32");
-
-    private static final int MAU_CANH_BAO =
-            Color.parseColor("#B45309");
-
-    private static final int MAU_VUOT_NGAN_SACH =
-            Color.parseColor("#C62828");
-
     public NganSachFragment() {
         super(R.layout.fragment_ngan_sach);
     }
@@ -73,6 +64,8 @@ public class NganSachFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         anhXa(view);
+        view.findViewById(R.id.goBack).setOnClickListener(v ->
+                requireActivity().getOnBackPressedDispatcher().onBackPressed());
         khoiTaoDatabase();
         khoiTaoSpinnerThang();
         khoiTaoSpinnerNam();
@@ -143,7 +136,7 @@ public class NganSachFragment extends Fragment {
         spThangNganSach.setAdapter(adapter);
 
         spThangNganSach.setSelection(
-                DateUtils.thangHienTai() - 1
+                (com.example.quanlychitieu.ui.LocalAccount.isDemo() ? 12 : DateUtils.thangHienTai()) - 1
         );
     }
 
@@ -151,7 +144,7 @@ public class NganSachFragment extends Fragment {
 
         List<Integer> danhSachNam = new ArrayList<>();
 
-        int namHienTai = DateUtils.namHienTai();
+        int namHienTai = com.example.quanlychitieu.ui.LocalAccount.isDemo() ? 2026 : DateUtils.namHienTai();
 
         int namBatDau = namHienTai - 5;
 
@@ -515,12 +508,12 @@ public class NganSachFragment extends Fragment {
 
             progressNganSach.setProgressTintList(
                     ColorStateList.valueOf(
-                            MAU_VUOT_NGAN_SACH
+                            requireContext().getColor(R.color.chi)
                     )
             );
 
             tvTrangThaiNganSach.setTextColor(
-                    MAU_VUOT_NGAN_SACH
+                    requireContext().getColor(R.color.chi)
             );
 
             tvTrangThaiNganSach.setText(
@@ -533,11 +526,11 @@ public class NganSachFragment extends Fragment {
         } else if (tongChi >= nguongCanhBao) {
 
             progressNganSach.setProgressTintList(
-                    ColorStateList.valueOf(MAU_CANH_BAO)
+                    ColorStateList.valueOf(requireContext().getColor(R.color.canh_bao))
             );
 
             tvTrangThaiNganSach.setTextColor(
-                    MAU_CANH_BAO
+                    requireContext().getColor(R.color.canh_bao)
             );
 
             tvTrangThaiNganSach.setText(
@@ -547,11 +540,11 @@ public class NganSachFragment extends Fragment {
         } else {
 
             progressNganSach.setProgressTintList(
-                    ColorStateList.valueOf(MAU_BINH_THUONG)
+                    ColorStateList.valueOf(requireContext().getColor(R.color.thu))
             );
 
             tvTrangThaiNganSach.setTextColor(
-                    MAU_BINH_THUONG
+                    requireContext().getColor(R.color.thu)
             );
 
             tvTrangThaiNganSach.setText(

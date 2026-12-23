@@ -1,194 +1,33 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true"
-    tools:context=".ui.ngansach.NganSachFragment">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <!-- Tiêu đề màn hình -->
-        <TextView
-            android:id="@+id/tvTieuDeNganSach"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/tab_ngan_sach"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <!-- Lựa chọn tháng và năm -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:orientation="horizontal">
-
-            <!-- Chọn tháng -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="8dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:labelFor="@id/spThangNganSach"
-                    android:text="@string/ngan_sach_thang"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <Spinner
-                    android:id="@+id/spThangNganSach"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:minHeight="48dp"
-                    android:spinnerMode="dropdown" />
-
-            </LinearLayout>
-
-            <!-- Chọn năm -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="8dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:labelFor="@id/spNamNganSach"
-                    android:text="@string/ngan_sach_nam"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <Spinner
-                    android:id="@+id/spNamNganSach"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:minHeight="48dp"
-                    android:spinnerMode="dropdown" />
-
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- Hiển thị ngân sách hiện tại -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="1dp"
-            app:strokeWidth="0dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ngan_sach_hien_tai"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvHanMucHienTai"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/chua_dat_ngan_sach"
-                    android:textColor="@color/primary"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/tvDaChiNganSach"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:text="@string/ns_da_chi_trong"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:id="@+id/tvConLaiNganSach"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/ns_con_lai_trong"
-                    android:textSize="16sp" />
-
-                <ProgressBar
-                    android:id="@+id/progressNganSach"
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="12dp"
-                    android:layout_marginTop="16dp"
-                    android:indeterminate="false"
-                    android:max="100"
-                    android:progress="0"
-                    android:visibility="gone" />
-
-                <TextView
-                    android:id="@+id/tvTyLeNganSach"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:gravity="end"
-                    android:text="@string/ns_ty_le_trong"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTrangThaiNganSach"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/ns_trang_thai_chua_dat"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Nhập hạn mức ngân sách -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:hint="@string/nhap_han_muc">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etHanMucNganSach"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="number"
-                android:maxLines="1" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Nút lưu ngân sách -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLuuNganSach"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:enabled="false"
-            android:text="@string/luu_ngan_sach" />
-
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" tools:context=".ui.ngansach.NganSachFragment">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <include layout="@layout/go_back"/>
+        <TextView android:id="@+id/tvTieuDeNganSach" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/tab_ngan_sach" android:textSize="21sp" android:textStyle="bold" android:letterSpacing="-0.025" android:textColor="@color/ink" android:layout_marginTop="0dp" />
     </LinearLayout>
-
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:orientation="horizontal">
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/shell" android:paddingStart="10dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:labelFor="@id/spThangNganSach" android:text="@string/ngan_sach_thang" android:textSize="13sp" android:textStyle="normal" android:textColor="@color/chu_phu" />
+        <Spinner android:id="@+id/spThangNganSach" android:layout_width="0dp" android:layout_height="50dp" android:layout_marginTop="0dp" android:minHeight="48dp" android:spinnerMode="dropdown" android:background="@drawable/pick_clear" android:paddingStart="0dp" android:paddingEnd="21dp" android:layout_weight="1" />
+      </LinearLayout>
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/shell" android:paddingStart="10dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:labelFor="@id/spNamNganSach" android:text="@string/ngan_sach_nam" android:textSize="13sp" android:textStyle="normal" android:textColor="@color/chu_phu" />
+        <Spinner android:id="@+id/spNamNganSach" android:layout_width="0dp" android:layout_height="50dp" android:layout_marginTop="0dp" android:minHeight="48dp" android:spinnerMode="dropdown" android:background="@drawable/pick_clear" android:paddingStart="0dp" android:paddingEnd="21dp" android:layout_weight="1" />
+      </LinearLayout>
+    </LinearLayout>
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" app:cardCornerRadius="18dp" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="@color/line" app:cardBackgroundColor="@color/panel">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ngan_sach_hien_tai" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvHanMucHienTai" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/chua_dat_ngan_sach" android:textColor="@color/primary" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvDaChiNganSach" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/ns_da_chi_trong" android:textSize="16sp" />
+        <TextView android:id="@+id/tvConLaiNganSach" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/ns_con_lai_trong" android:textSize="16sp" />
+        <ProgressBar android:id="@+id/progressNganSach" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="12dp" android:layout_marginTop="16dp" android:indeterminate="false" android:max="100" android:progress="0" android:visibility="gone" android:progressTint="@color/primary" android:progressBackgroundTint="@color/soft" />
+        <TextView android:id="@+id/tvTyLeNganSach" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="end" android:text="@string/ns_ty_le_trong" android:textSize="14sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvTrangThaiNganSach" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/ns_trang_thai_chua_dat" android:textSize="14sp" android:textStyle="bold" />
+      </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:hint="@string/nhap_han_muc" app:boxBackgroundMode="outline" app:boxBackgroundColor="@color/panel" app:boxStrokeColor="@color/primary" app:boxCornerRadiusTopStart="15dp" app:boxCornerRadiusTopEnd="15dp" app:boxCornerRadiusBottomStart="15dp" app:boxCornerRadiusBottomEnd="15dp">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etHanMucNganSach" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnLuuNganSach" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:enabled="false" android:text="@string/luu_ngan_sach" app:cornerRadius="15dp" android:textAllCaps="false" android:minHeight="56dp" android:textSize="15sp" android:elevation="0dp" />
+  </LinearLayout>
 </ScrollView>

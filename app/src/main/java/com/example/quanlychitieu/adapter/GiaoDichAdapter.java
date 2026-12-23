@@ -77,8 +77,11 @@ public class GiaoDichAdapter
 
         GiaoDich giaoDich = danhSach.get(position);
 
+        String symbol = giaoDich.getBieuTuongDanhMuc();
+        TextView icon = holder.itemView.findViewById(R.id.category_icon);
+        icon.setText(symbol == null || symbol.trim().isEmpty() ? "•" : symbol);
         holder.tvTenDanhMucGiaoDich.setText(
-                giaoDich.getTenDanhMuc()
+                giaoDich.getTenDanhMuc() + " · " + giaoDich.tenVi
         );
 
         holder.tvNgayGiaoDich.setText(

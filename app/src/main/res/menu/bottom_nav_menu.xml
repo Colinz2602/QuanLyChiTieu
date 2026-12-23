@@ -2,21 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_tong_quan"
-        android:icon="@android:drawable/ic_menu_view"
+        android:icon="@drawable/ic_home"
         android:title="@string/tab_tong_quan" />
 
     <item
         android:id="@+id/nav_giao_dich"
-        android:icon="@android:drawable/ic_menu_agenda"
+        android:icon="@drawable/ic_swap"
         android:title="@string/tab_giao_dich" />
 
     <item
-        android:id="@+id/nav_danh_muc"
-        android:icon="@android:drawable/ic_menu_sort_by_size"
-        android:title="@string/tab_danh_muc" />
+        android:id="@+id/nav_create"
+        android:icon="@drawable/ic_plus"
+        android:title="@string/them_giao_dich" />
 
     <item
         android:id="@+id/nav_ngan_sach"
-        android:icon="@android:drawable/ic_menu_manage"
+        android:icon="@drawable/ic_wallet"
         android:title="@string/tab_ngan_sach" />
+    <item android:id="@+id/nav_plus" android:icon="@drawable/ic_more" android:title="Mở rộng" />
 </menu>

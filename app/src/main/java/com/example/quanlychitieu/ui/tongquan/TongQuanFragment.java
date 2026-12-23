@@ -18,6 +18,11 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.quanlychitieu.R;
+import com.example.quanlychitieu.ui.MainActivity;
+import com.example.quanlychitieu.ui.ExpenseArc;
+import com.example.quanlychitieu.model.GiaoDich;
+import com.example.quanlychitieu.ui.giaodich.ThemSuaGiaoDichActivity;
+import android.content.Intent;
 import com.example.quanlychitieu.database.GiaoDichDB;
 import com.example.quanlychitieu.database.NganSachDB;
 import com.example.quanlychitieu.model.NganSach;
@@ -65,12 +70,47 @@ public class TongQuanFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         anhXa(view);
+        MainActivity host=(MainActivity)requireActivity();
+        ((TextView)view.findViewById(R.id.ownerName)).setText(host.accountName());
+        view.findViewById(R.id.signOut).setOnClickListener(v -> host.confirmLogout());
+        view.findViewById(R.id.manageCats).setOnClickListener(v ->
+                startActivity(new Intent(host,MainActivity.class).putExtra("categories",true)));
+        view.findViewById(R.id.quickSave).setOnClickListener(v -> host.openPage(3));
+        view.findViewById(R.id.quickRepeat).setOnClickListener(v -> host.openPage(4));
+        view.findViewById(R.id.quickBudget).setOnClickListener(v -> host.openTab(R.id.nav_ngan_sach));
+        view.findViewById(R.id.showAll).setOnClickListener(v -> host.openTab(R.id.nav_giao_dich));
+        tvTongChi.setOnClickListener(v -> host.openPage(2));
+        tvTongThu.setOnClickListener(v -> host.openTab(R.id.nav_giao_dich));
+        tvSoDuTongQuan.setOnClickListener(v -> host.openPage(0));
 
         khoiTaoDatabase();
 
         khoiTaoSpinnerThang();
 
         khoiTaoSpinnerNam();
+    }
+
+    private void recent(List<GiaoDich> entries){
+        LinearLayout list=requireView().findViewById(R.id.latest);
+        list.removeAllViews();
+        if(entries.isEmpty()){
+            TextView empty=new TextView(requireContext());
+            empty.setText("Chưa có giao dịch trong tháng. Nhấn + để thêm.");
+            empty.setPadding(0,dpSangPx(14),0,dpSangPx(14));list.addView(empty);
+        }
+        for(int i=0;i<Math.min(3,entries.size());i++){
+            GiaoDich g=entries.get(i);
+            View row=getLayoutInflater().inflate(R.layout.recent_row,list,false);
+            String icon=g.getBieuTuongDanhMuc();
+            ((TextView)row.findViewById(R.id.recentIcon)).setText(icon==null||icon.isEmpty()?"•":icon);
+            ((TextView)row.findViewById(R.id.recentTitle)).setText(g.getTenDanhMuc());
+            ((TextView)row.findViewById(R.id.recentDate)).setText(DateUtils.dinhDangHienThi(g.getNgay()));
+            ((TextView)row.findViewById(R.id.recentWallet)).setText(g.tenVi);
+            ((TextView)row.findViewById(R.id.recentAmount)).setText((g.getLoai()==1?"+ ":"− ")+MoneyUtils.dinhDang(g.getSoTien()));
+            row.setOnClickListener(v->startActivity(new Intent(requireContext(),ThemSuaGiaoDichActivity.class)
+                    .putExtra(ThemSuaGiaoDichActivity.EXTRA_GIAO_DICH_ID,g.getId())));
+            list.addView(row);
+        }
     }
 
     private void anhXa(View view) {
@@ -147,7 +187,7 @@ public class TongQuanFragment extends Fragment {
         spThangTongQuan.setAdapter(adapter);
 
         spThangTongQuan.setSelection(
-                DateUtils.thangHienTai() - 1
+                (com.example.quanlychitieu.ui.LocalAccount.isDemo() ? 12 : DateUtils.thangHienTai()) - 1
         );
     }
 
@@ -155,7 +195,7 @@ public class TongQuanFragment extends Fragment {
 
         List<Integer> danhSachNam = new ArrayList<>();
 
-        int namHienTai = DateUtils.namHienTai();
+        int namHienTai = com.example.quanlychitieu.ui.LocalAccount.isDemo() ? 2026 : DateUtils.namHienTai();
 
         int namBatDau = namHienTai - 5;
 
@@ -295,6 +335,7 @@ public class TongQuanFragment extends Fragment {
 
         try {
 
+            recent(giaoDichDB.getByThang(thang,nam));
             tongThu = giaoDichDB.tongTheoLoai(
                     1,
                     thang,
@@ -366,14 +407,7 @@ public class TongQuanFragment extends Fragment {
                 )
         );
 
-        int mauSoDu = ContextCompat.getColor(
-                requireContext(),
-                soDu < 0
-                        ? R.color.chi
-                        : R.color.primary
-        );
-
-        tvSoDuTongQuan.setTextColor(mauSoDu);
+        tvSoDuTongQuan.setTextColor(requireContext().getColor(soDu < 0 ? R.color.chi : R.color.ink));
     }
 
     private void hienThiNganSach(
@@ -502,7 +536,7 @@ public class TongQuanFragment extends Fragment {
 
         } else if (tongChi >= nguongCanhBao) {
 
-            mau = Color.parseColor("#B45309");
+            mau = requireContext().getColor(R.color.canh_bao);
 
             tvCanhBaoTongQuan.setText(
                     R.string.tq_ngan_sach_canh_bao
@@ -542,6 +576,10 @@ public class TongQuanFragment extends Fragment {
 
         tvThongKeTrong.setVisibility(View.GONE);
 
+        float[] shares=new float[danhSach.size()];
+        for(int i=0;i<shares.length;i++) shares[i]=(float)danhSach.get(i).getTongTien()/tongChi;
+        llThongKeDanhMuc.addView(new ExpenseArc(requireContext(),shares),-1,dpSangPx(128));
+        int categoryIndex=0;
         for (ThongKeDanhMuc thongKe : danhSach) {
 
             String tenDanhMuc =
@@ -582,6 +620,12 @@ public class TongQuanFragment extends Fragment {
             );
 
             llThongKeDanhMuc.addView(tvThongKe);
+            android.widget.ProgressBar part = new android.widget.ProgressBar(requireContext(), null,
+                    android.R.attr.progressBarStyleHorizontal);
+            part.setMax(1000);
+            part.setProgress((int)Math.round(tyLe * 10));
+            part.setProgressTintList(android.content.res.ColorStateList.valueOf(ExpenseArc.shade(categoryIndex++)));
+            llThongKeDanhMuc.addView(part, -1, dpSangPx(12));
         }
     }
 
@@ -611,7 +655,7 @@ public class TongQuanFragment extends Fragment {
         tvSoDuTongQuan.setTextColor(
                 ContextCompat.getColor(
                         requireContext(),
-                        R.color.primary
+                        R.color.ink
                 )
         );
 

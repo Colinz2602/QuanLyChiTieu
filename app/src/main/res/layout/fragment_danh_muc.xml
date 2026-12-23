@@ -1,88 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
-    tools:context=".ui.danhmuc.DanhMucFragment">
-
-    <!-- Tiêu đề màn hình -->
-    <TextView
-        android:id="@+id/tvTieuDeDanhMuc"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/tab_danh_muc"
-        android:textSize="26sp"
-        android:textStyle="bold" />
-
-    <!-- Bộ lọc danh mục -->
-    <RadioGroup
-        android:id="@+id/rgLoaiDanhMuc"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="12dp"
-        android:checkedButton="@id/rbTatCa"
-        android:orientation="horizontal">
-
-        <RadioButton
-            android:id="@+id/rbTatCa"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/danh_muc_tat_ca" />
-
-        <RadioButton
-            android:id="@+id/rbThu"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/loai_thu" />
-
-        <RadioButton
-            android:id="@+id/rbChi"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/loai_chi" />
-
-    </RadioGroup>
-
-    <!-- Vùng hiển thị danh sách -->
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvDanhMuc"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingBottom="8dp" />
-
-        <!-- Trạng thái không có dữ liệu -->
-        <TextView
-            android:id="@+id/tvDanhMucTrong"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="@string/danh_muc_trong"
-            android:textColor="@color/chu_phu"
-            android:textSize="16sp"
-            android:visibility="gone" />
-
-    </FrameLayout>
-
-    <!-- Nút thêm danh mục -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnThemDanhMuc"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:enabled="false"
-        android:text="@string/them_danh_muc" />
-
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" tools:context=".ui.danhmuc.DanhMucFragment">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <include layout="@layout/go_back"/>
+        <TextView android:id="@+id/tvTieuDeDanhMuc" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/tab_danh_muc" android:textSize="21sp" android:textStyle="bold" android:letterSpacing="-0.025" android:textColor="@color/ink" android:layout_marginTop="0dp" />
+    </LinearLayout>
+  <RadioGroup android:id="@+id/rgLoaiDanhMuc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="12dp" android:checkedButton="@id/rbTatCa" android:orientation="horizontal" android:background="@drawable/shell" android:padding="4dp">
+    <RadioButton android:id="@+id/rbTatCa" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/danh_muc_tat_ca" android:button="@null" android:gravity="center" android:background="@drawable/segment" android:textColor="@color/seg_tint" android:minHeight="48dp" android:padding="0dp" android:fontFamily="sans-serif-medium" app:buttonCompat="@null" />
+    <RadioButton android:id="@+id/rbThu" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/loai_thu" android:button="@null" android:gravity="center" android:background="@drawable/segment" android:textColor="@color/seg_tint" android:minHeight="48dp" android:padding="0dp" android:fontFamily="sans-serif-medium" app:buttonCompat="@null" />
+    <RadioButton android:id="@+id/rbChi" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/loai_chi" android:button="@null" android:gravity="center" android:background="@drawable/segment" android:textColor="@color/seg_tint" android:minHeight="48dp" android:padding="0dp" android:fontFamily="sans-serif-medium" app:buttonCompat="@null" />
+  </RadioGroup>
+  <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvDanhMuc" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="8dp" />
+    <TextView android:id="@+id/tvDanhMucTrong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="@string/danh_muc_trong" android:textColor="@color/chu_phu" android:textSize="16sp" android:visibility="gone" />
+  </FrameLayout>
+  <com.google.android.material.button.MaterialButton android:id="@+id/btnThemDanhMuc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:enabled="false" android:text="@string/them_danh_muc" app:cornerRadius="15dp" android:textAllCaps="false" android:minHeight="56dp" android:textSize="15sp" android:elevation="0dp" />
 </LinearLayout>

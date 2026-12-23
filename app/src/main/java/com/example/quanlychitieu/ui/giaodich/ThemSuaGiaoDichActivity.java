@@ -1,6 +1,7 @@
 package com.example.quanlychitieu.ui.giaodich;
 
 import android.os.Bundle;
+import com.example.quanlychitieu.ui.LocalAccount;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -65,6 +66,8 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
     private static final String KEY_DANH_MUC_ID = "danh_muc_id";
 
+    private android.widget.Spinner vi;
+    private final java.util.List<Long> idsVi = new java.util.ArrayList<>();
     private int giaoDichId = -1;
 
     private boolean dangSua = false;
@@ -72,7 +75,8 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        super.onCreate(savedInstanceState);
+        super.onCreate(LocalAccount.active() ? savedInstanceState : null);
+        if (!LocalAccount.active()) { LocalAccount.lock(this); return; }
 
         WindowCompat.enableEdgeToEdge(getWindow());
 
@@ -100,7 +104,14 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
                 }
         );
 
+        findViewById(R.id.goBack).setOnClickListener(v -> finish());
         anhXa();
+        vi = findViewById(R.id.spVi);
+        java.util.List<String> tenVi = new java.util.ArrayList<>();
+        try (android.database.Cursor c = com.example.quanlychitieu.database.DatabaseHelper.getInstance(this).getReadableDatabase().rawQuery("SELECT id,ten FROM Vi ORDER BY id",null)) {
+            while(c.moveToNext()){ idsVi.add(c.getLong(0)); tenVi.add(c.getString(1)); }
+        }
+        vi.setAdapter(new android.widget.ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, tenVi));
 
         khoiTaoDatabase();
 
@@ -282,6 +293,25 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
         capNhatNgayHienThi();
     }
     private void capNhatNgayHienThi() {
+        android.widget.LinearLayout strip=findViewById(R.id.week);
+        strip.removeAllViews();
+        java.util.Calendar c=com.example.quanlychitieu.ui.KyHan.parse(ngayGiaoDich);
+        c.add(java.util.Calendar.DAY_OF_MONTH,-((c.get(java.util.Calendar.DAY_OF_WEEK)+5)%7));
+        java.text.SimpleDateFormat fmt=new java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.US);
+        for(int i=0;i<7;i++){
+            String day=fmt.format(c.getTime());
+            android.widget.TextView item=new android.widget.TextView(this);
+            item.setGravity(android.view.Gravity.CENTER);
+            item.setText((i==6?"CN":"T"+(i+2))+"\n"+c.get(java.util.Calendar.DAY_OF_MONTH));
+            item.setContentDescription(DateUtils.dinhDangHienThi(day));
+            item.setTextSize(14);item.setFocusable(true);
+            if(day.equals(ngayGiaoDich)){
+                item.setBackgroundResource(R.drawable.selected);item.setTextColor(android.graphics.Color.WHITE);
+            }else item.setTextColor(getColor(R.color.ink));
+            item.setOnClickListener(v->{ngayGiaoDich=day;capNhatNgayHienThi();});
+            strip.addView(item,new android.widget.LinearLayout.LayoutParams(0,Math.round(58*getResources().getDisplayMetrics().density),1));
+            c.add(java.util.Calendar.DAY_OF_MONTH,1);
+        }
 
         btnChonNgayGiaoDich.setText(
                 DateUtils.dinhDangHienThi(ngayGiaoDich)
@@ -424,6 +454,7 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
                 danhMuc.getId()
         );
 
+        giaoDich.viId = idsVi.get(vi.getSelectedItemPosition());
         btnLuuGiaoDich.setEnabled(false);
 
         boolean thanhCong;
@@ -514,6 +545,7 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
         );
 
         ngayGiaoDich = giaoDich.getNgay();
+        vi.setSelection(Math.max(0, idsVi.indexOf(giaoDich.viId)));
 
         capNhatNgayHienThi();
 
