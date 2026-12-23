@@ -1,7 +1,6 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" app:cardCornerRadius="18dp" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="@color/line" app:cardBackgroundColor="@color/panel">
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
     <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-      <TextView android:layout_width="42dp" android:layout_height="42dp" android:text="•" android:textSize="20sp" android:textColor="@color/primary" android:fontFamily="sans-serif-medium" android:id="@+id/category_icon" android:background="@drawable/badge" android:gravity="center" android:layout_marginEnd="10dp" />
       <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
           <TextView android:id="@+id/tvTenDanhMucGiaoDich" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:textSize="16sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" tools:text="Ăn uống" />
@@ -13,7 +12,7 @@
         </LinearLayout>
       </LinearLayout>
     </LinearLayout>
-    <TextView android:id="@+id/tvGhiChuGiaoDich" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="14sp" android:textColor="@color/chu_phu" tools:text="Ăn trưa tại trường" android:layout_marginStart="52dp" />
+    <TextView android:id="@+id/tvGhiChuGiaoDich" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="14sp" android:textColor="@color/chu_phu" tools:text="Ăn trưa tại trường" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="end" android:layout_marginTop="0dp">
       <ImageButton android:id="@+id/btnSuaGiaoDich" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/sua" android:src="@drawable/ic_edit" android:enabled="false" app:tint="@color/primary" android:padding="13dp" />
       <ImageButton android:id="@+id/btnXoaGiaoDich" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/xoa" android:src="@drawable/ic_delete" android:enabled="false" app:tint="@color/chi" android:padding="13dp" />

@@ -68,9 +68,6 @@ public class DanhMucAdapter
     ) {
         DanhMuc danhMuc = danhSach.get(position);
 
-        String symbol = danhMuc.getBieuTuong();
-        TextView icon = holder.itemView.findViewById(R.id.category_icon);
-        icon.setText(symbol == null || symbol.trim().isEmpty() ? "•" : symbol);
         holder.tvTenDanhMuc.setText(danhMuc.getTen());
 
         if (danhMuc.getLoai() == DanhMuc.LOAI_THU) {

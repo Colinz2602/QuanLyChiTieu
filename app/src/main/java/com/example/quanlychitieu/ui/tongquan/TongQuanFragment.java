@@ -101,8 +101,6 @@ public class TongQuanFragment extends Fragment {
         for(int i=0;i<Math.min(3,entries.size());i++){
             GiaoDich g=entries.get(i);
             View row=getLayoutInflater().inflate(R.layout.recent_row,list,false);
-            String icon=g.getBieuTuongDanhMuc();
-            ((TextView)row.findViewById(R.id.recentIcon)).setText(icon==null||icon.isEmpty()?"•":icon);
             ((TextView)row.findViewById(R.id.recentTitle)).setText(g.getTenDanhMuc());
             ((TextView)row.findViewById(R.id.recentDate)).setText(DateUtils.dinhDangHienThi(g.getNgay()));
             ((TextView)row.findViewById(R.id.recentWallet)).setText(g.tenVi);

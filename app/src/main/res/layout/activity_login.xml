@@ -3,11 +3,8 @@
     android:background="@color/panel" android:fillViewport="true" android:focusableInTouchMode="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
-        <ImageView android:layout_width="76dp" android:layout_height="76dp" android:layout_marginTop="20dp"
-            android:padding="17dp" android:background="@drawable/hero" android:src="@drawable/ic_wallet"
-            android:tint="@color/white" android:importantForAccessibility="no"/>
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:text="Quản lý chi tiêu" android:textColor="@color/ink" android:textSize="27sp" android:textStyle="bold"/>
+            android:layout_marginTop="34dp" android:text="Quản lý chi tiêu" android:textColor="@color/ink" android:textSize="27sp" android:textStyle="bold"/>
         <TextView android:id="@+id/loginHelp" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:textColor="@color/chu_phu" android:textSize="15sp" android:gravity="center"/>
         <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
