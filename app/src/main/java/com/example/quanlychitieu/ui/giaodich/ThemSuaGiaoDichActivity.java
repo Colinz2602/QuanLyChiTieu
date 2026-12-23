@@ -454,7 +454,12 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
                 danhMuc.getId()
         );
 
-        giaoDich.viId = idsVi.get(vi.getSelectedItemPosition());
+        int viIndex = vi.getSelectedItemPosition();
+        if (viIndex < 0 || viIndex >= idsVi.size()) {
+            Toast.makeText(this, "Vui lòng chọn ví giao dịch", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        giaoDich.viId = idsVi.get(viIndex);
         btnLuuGiaoDich.setEnabled(false);
 
         boolean thanhCong;
@@ -481,9 +486,7 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
             Toast.makeText(
                     this,
-                    dangSua
-                            ? R.string.sua_giao_dich_thanh_cong
-                            : R.string.them_giao_dich_thanh_cong,
+                    R.string.loi_luu_giao_dich,
                     Toast.LENGTH_SHORT
             ).show();
 
@@ -494,7 +497,7 @@ public class ThemSuaGiaoDichActivity extends AppCompatActivity {
 
         Toast.makeText(
                 this,
-                R.string.them_giao_dich_thanh_cong,
+                dangSua ? R.string.sua_giao_dich_thanh_cong : R.string.them_giao_dich_thanh_cong,
                 Toast.LENGTH_SHORT
         ).show();
         setResult(RESULT_OK);

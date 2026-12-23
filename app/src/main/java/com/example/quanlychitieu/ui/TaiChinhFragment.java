@@ -114,11 +114,15 @@ public class TaiChinhFragment extends Fragment {
             t.setBackgroundTintList(android.content.res.ColorStateList.valueOf(color(R.color.field)));
             t.setTextColor(RED);
         }
-        t.setOnClickListener(v->{try{action.run();}catch(RuntimeException e){note("Kiểm tra dữ liệu, tên trùng hoặc số tiền.");}});
+        t.setOnClickListener(v->{try{action.run();}catch(FieldError ignored){return;}catch(RuntimeException e){note("Kiểm tra dữ liệu, tên trùng hoặc số tiền.");}});
         b.addView(t,-1,-2);return t;
     }
     private EditText input(LinearLayout b,String hint,boolean money){
-        EditText e=new EditText(requireContext());e.setHint(hint);e.setSingleLine();e.setTextColor(INK);e.setHintTextColor(color(R.color.chu_phu));
+        return input(b,hint,money,true);
+    }
+    private EditText input(LinearLayout b,String hint,boolean money,boolean required){
+        String label=required?hint+" *":hint;
+        EditText e=new EditText(requireContext());e.setHint(label);e.setSingleLine();e.setTextColor(INK);e.setHintTextColor(color(R.color.chu_phu));
         e.setBackgroundResource(R.drawable.field);e.setTextSize(16);e.setMinHeight(dp(52));
         e.setPadding(dp(14),dp(8),dp(14),dp(8));
         if(money)e.setInputType(InputType.TYPE_CLASS_NUMBER);
@@ -147,19 +151,42 @@ public class TaiChinhFragment extends Fragment {
     private class Pick {
         ArrayList<Long> ids=new ArrayList<>();Spinner s;
         Pick(LinearLayout b,String label,String sql){
-            text(b,label);
+            text(b,label+" *");
             ArrayList<String> names=new ArrayList<>();
             try(Cursor c=query(sql)){while(c.moveToNext()){ids.add(c.getLong(0));names.add(c.getString(1));}}
             s=options(b,names.toArray(new String[0]));
         }
-        long id(){return ids.get(s.getSelectedItemPosition());}
+        long id(){
+            int pos=s.getSelectedItemPosition();
+            if(pos<0||pos>=ids.size()){
+                note("Chưa có lựa chọn. Hãy tạo ví hoặc danh mục phù hợp trước.");
+                throw new FieldError();
+            }
+            return ids.get(pos);
+        }
     }
     private Pick wallet(LinearLayout b,String label){return new Pick(b,label,"SELECT id,ten FROM Vi ORDER BY id");}
+    // Dừng thao tác sau khi đã hiển thị lỗi cụ thể tại trường nhập.
+    private static class FieldError extends RuntimeException {}
+    private FieldError invalid(TextView field,String message){
+        field.setError(message);
+        field.requestFocus();
+        return new FieldError();
+    }
     private String value(TextView e){
-        String v=e.getText().toString().trim();if(v.isEmpty())throw new IllegalArgumentException();return v;
+        String v=e.getText().toString().trim();
+        if(v.isEmpty())throw invalid(e,"Vui lòng nhập "+e.getHint().toString().replace(" *","").toLowerCase(new Locale("vi","VN")));
+        return v;
     }
     private long amount(EditText e){
-        long n=Long.parseLong(value(e));if(n<=0||n>1000000000000000L)throw new IllegalArgumentException();return n;
+        try{
+            long n=Long.parseLong(value(e));
+            if(n<=0)throw invalid(e,"Số tiền phải lớn hơn 0");
+            if(n>1000000000000000L)throw invalid(e,"Số tiền vượt quá giới hạn cho phép");
+            return n;
+        }catch(NumberFormatException ex){
+            throw invalid(e,"Số tiền không hợp lệ hoặc quá lớn");
+        }
     }
     private Cursor query(String sql,String... args){return db.rawQuery(sql,args);}
     private long sum(String sql,String... args){try(Cursor c=query(sql,args)){return c.moveToFirst()?c.getLong(0):0;}}
@@ -206,8 +233,8 @@ public class TaiChinhFragment extends Fragment {
             while(c.moveToNext())text(totals,c.getString(0)+"   •   "+cash(c.getLong(1))).setTextColor(c.getLong(1)<0?RED:GREEN);
         }
         LinearLayout b=card("Thêm ví");
-        EditText name=input(b,"Tên ví",false),initial=input(b,"Số dư đầu kỳ (mặc định 0)",true);
-        button(b,"Tạo ví",()->save("INSERT INTO Vi(ten,dau) VALUES(?,?)",value(name),initial.length()==0||value(initial).equals("0")?0:amount(initial)));
+        EditText name=input(b,"Tên ví",false),initial=input(b,"Số dư đầu kỳ (mặc định 0)",true,false);
+        button(b,"Tạo ví",()->save("INSERT INTO Vi(ten,dau) VALUES(?,?)",value(name),initial.getText().toString().trim().isEmpty()||value(initial).equals("0")?0:amount(initial)));
         if(sum("SELECT count(*) FROM Vi")<2)return;
         LinearLayout transfer=card("Chuyển nội bộ");
         Pick from=wallet(transfer,"Từ ví"),to=wallet(transfer,"Đến ví");to.s.setSelection(1);
@@ -300,7 +327,7 @@ public class TaiChinhFragment extends Fragment {
         total.setElevation(dp(6));
         LinearLayout b=card("Mục tiêu mới");
         EditText name=input(b,"Tên mục tiêu",false),target=input(b,"Số tiền cần đạt",true);
-        text(b,"Hạn hoàn thành");Button due=date(b);
+        text(b,"Hạn hoàn thành *");Button due=date(b);
         button(b,"Tạo mục tiêu",()->save("INSERT INTO Muc(ten,dich,han) VALUES(?,?,?)",value(name),amount(target),value(due)));
         body.removeView(b);
         try(Cursor c=query("SELECT m.id,ten,dich,han,ifnull(sum(tien),0) FROM Muc m LEFT JOIN Gop g ON g.muc=m.id GROUP BY m.id ORDER BY m.id DESC")){
@@ -333,7 +360,7 @@ public class TaiChinhFragment extends Fragment {
         EditText title=input(b,"Tên khoản định kỳ",false),money=input(b,"Số tiền",true);
         Pick w=wallet(b,"Ví");
         Pick cat=new Pick(b,"Loại giao dịch","SELECT id,CASE loai WHEN 1 THEN 'Thu · ' ELSE 'Chi · ' END || ten FROM DanhMuc ORDER BY loai,ten");
-        Spinner freq=options(b,cycles);freq.setSelection(2);text(b,"Ngày ghi lần đầu");Button first=date(b);
+        text(b,"Chu kỳ *");Spinner freq=options(b,cycles);freq.setSelection(2);text(b,"Ngày ghi lần đầu *");Button first=date(b);
         text(b,"Nếu chọn hôm nay, ứng dụng ghi ngay kỳ đầu tiên.");
         button(b,"Bật lịch",()->{
             db.execSQL("INSERT INTO Lich(ten,dm,vi,tien,ky,lan,goc) VALUES(?,?,?,?,?,?,?)",new Object[]{value(title),cat.id(),w.id(),amount(money),freq.getSelectedItemPosition(),value(first),KyHan.parse(value(first)).get(5)});

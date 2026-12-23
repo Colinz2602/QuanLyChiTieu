@@ -90,4 +90,13 @@
 
     <string name="tq_khong_co_gia_tri">—</string>
     <string name="tq_loi_tai_du_lieu">Không thể tải dữ liệu tổng quan</string>
+    <string name="required_ngan_sach_thang">Tháng *</string>
+    <string name="required_ngan_sach_nam">Năm *</string>
+    <string name="required_nhap_han_muc">Hạn mức mới (VNĐ) *</string>
+    <string name="required_so_tien">Số tiền (VNĐ) *</string>
+    <string name="required_chon_danh_muc">Chọn danh mục *</string>
+    <string name="required_loai_giao_dich">Loại giao dịch *</string>
+    <string name="required_chon_ngay">Chọn ngày *</string>
+    <string name="required_ten_danh_muc">Tên danh mục *</string>
+    <string name="required_loai_danh_muc">Loại danh mục *</string>
 </resources>

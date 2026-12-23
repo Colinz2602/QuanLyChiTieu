@@ -8,22 +8,22 @@
         <TextView android:id="@+id/loginHelp" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:textColor="@color/chu_phu" android:textSize="15sp" android:gravity="center"/>
         <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="32dp" android:hint="Tên đăng nhập" app:boxBackgroundMode="outline">
+            android:layout_marginTop="32dp" android:hint="Tên đăng nhập *" app:boxBackgroundMode="outline">
             <com.google.android.material.textfield.TextInputEditText android:id="@+id/loginName" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:inputType="textNoSuggestions" android:maxLength="60" android:singleLine="true" android:autofillHints="username"/>
         </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/recoveryBox" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="14dp" android:hint="Mã khôi phục" app:boxBackgroundMode="outline" app:endIconMode="password_toggle">
+            android:layout_marginTop="14dp" android:hint="Mã khôi phục *" app:boxBackgroundMode="outline" app:endIconMode="password_toggle">
             <com.google.android.material.textfield.TextInputEditText android:id="@+id/recoveryCode" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:inputType="textPassword" android:maxLength="80" android:saveEnabled="false" android:importantForAutofill="no"/>
         </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/secretBox" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="14dp" android:hint="Mật khẩu" app:boxBackgroundMode="outline" app:endIconMode="password_toggle">
+            android:layout_marginTop="14dp" android:hint="Mật khẩu *" app:boxBackgroundMode="outline" app:endIconMode="password_toggle">
             <com.google.android.material.textfield.TextInputEditText android:id="@+id/loginSecret" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:inputType="textPassword" android:saveEnabled="false" android:autofillHints="password"/>
         </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/confirmBox" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="14dp" android:hint="Nhập lại mật khẩu" app:boxBackgroundMode="outline" app:endIconMode="password_toggle">
+            android:layout_marginTop="14dp" android:hint="Nhập lại mật khẩu *" app:boxBackgroundMode="outline" app:endIconMode="password_toggle">
             <com.google.android.material.textfield.TextInputEditText android:id="@+id/confirmSecret" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:inputType="textPassword" android:saveEnabled="false"/>
         </com.google.android.material.textfield.TextInputLayout>

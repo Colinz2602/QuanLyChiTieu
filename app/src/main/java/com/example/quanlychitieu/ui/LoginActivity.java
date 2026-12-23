@@ -69,6 +69,7 @@ public class LoginActivity extends AppCompatActivity {
         boolean login=mode==LocalAccount.Mode.LOGIN, reset=mode==LocalAccount.Mode.RESET;
         back.setEnabled(!login);
         error.setText("");
+        clearErrors();
         password.setText("");confirm.setText("");recovery.setText("");
         rotate.setChecked(false);
         rotate.setVisibility(login?View.VISIBLE:View.GONE);
@@ -78,7 +79,7 @@ public class LoginActivity extends AppCompatActivity {
         findViewById(R.id.confirmBox).setVisibility(login?View.GONE:View.VISIBLE);
         findViewById(R.id.recoveryBox).setVisibility(reset?View.VISIBLE:View.GONE);
         ((com.google.android.material.textfield.TextInputLayout)findViewById(R.id.secretBox))
-                .setHint(reset?"Mật khẩu mới":"Mật khẩu");
+                .setHint(reset?"Mật khẩu mới *":"Mật khẩu *");
         ((TextView)findViewById(R.id.loginHelp)).setText(login?
                 "Đăng nhập để mở sổ chi tiêu của bạn.":
                 reset?"Nhập tên tài khoản, mã khôi phục đã lưu và mật khẩu mới. Nếu vẫn nhớ mật khẩu, bạn có thể cấp lại mã khi đăng nhập.":
@@ -97,16 +98,41 @@ public class LoginActivity extends AppCompatActivity {
         if(value)submit.setText("Đang xử lý…");
     }
 
+    private void clearErrors(){
+        error.setText("");
+        for(EditText field:new EditText[]{user,recovery,password,confirm}) field.setError(null);
+    }
+
+    private boolean required(EditText field,String message){
+        if(!field.getText().toString().trim().isEmpty())return true;
+        field.setError(message);
+        field.requestFocus();
+        return false;
+    }
+
     private void authenticate(){
         if(busy)return;
+        clearErrors();
+        if(!required(user,"Vui lòng nhập tên đăng nhập"))return;
         String name=user.getText().toString().trim();
-        if(name.length()<3){error.setText("Tên đăng nhập cần ít nhất 3 ký tự.");return;}
-        if(password.length()<8){error.setText("Mật khẩu cần ít nhất 8 ký tự.");return;}
-        if(mode!=LocalAccount.Mode.LOGIN&&!android.text.TextUtils.equals(password.getText(),confirm.getText())){
-            error.setText("Hai mật khẩu chưa trùng nhau.");return;
+        if(name.length()<3||name.length()>60){
+            user.setError("Tên đăng nhập cần từ 3 đến 60 ký tự");
+            user.requestFocus();return;
         }
+        if(mode==LocalAccount.Mode.RESET&&!required(recovery,"Vui lòng nhập mã khôi phục"))return;
         String code=recovery.getText().toString().trim();
-        if(mode==LocalAccount.Mode.RESET&&code.isEmpty()){error.setText("Hãy nhập mã khôi phục.");return;}
+        if(!required(password,"Vui lòng nhập mật khẩu"))return;
+        if(password.length()<8){
+            password.setError("Mật khẩu cần ít nhất 8 ký tự");
+            password.requestFocus();return;
+        }
+        if(mode!=LocalAccount.Mode.LOGIN){
+            if(!required(confirm,"Vui lòng nhập lại mật khẩu"))return;
+            if(!android.text.TextUtils.equals(password.getText(),confirm.getText())){
+                confirm.setError("Hai mật khẩu chưa trùng nhau");
+                confirm.requestFocus();return;
+            }
+        }
         char[] secret=new char[password.length()];
         password.getText().getChars(0,secret.length,secret,0);
         boolean replace=rotate.isChecked();

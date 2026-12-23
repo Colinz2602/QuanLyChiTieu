@@ -6,11 +6,11 @@
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:orientation="horizontal">
       <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/shell" android:paddingStart="10dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:labelFor="@id/spThangNganSach" android:text="@string/ngan_sach_thang" android:textSize="13sp" android:textStyle="normal" android:textColor="@color/chu_phu" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:labelFor="@id/spThangNganSach" android:text="@string/required_ngan_sach_thang" android:textSize="13sp" android:textStyle="normal" android:textColor="@color/chu_phu" />
         <Spinner android:id="@+id/spThangNganSach" android:layout_width="0dp" android:layout_height="50dp" android:layout_marginTop="0dp" android:minHeight="48dp" android:spinnerMode="dropdown" android:background="@drawable/pick_clear" android:paddingStart="0dp" android:paddingEnd="21dp" android:layout_weight="1" />
       </LinearLayout>
       <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/shell" android:paddingStart="10dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:labelFor="@id/spNamNganSach" android:text="@string/ngan_sach_nam" android:textSize="13sp" android:textStyle="normal" android:textColor="@color/chu_phu" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:labelFor="@id/spNamNganSach" android:text="@string/required_ngan_sach_nam" android:textSize="13sp" android:textStyle="normal" android:textColor="@color/chu_phu" />
         <Spinner android:id="@+id/spNamNganSach" android:layout_width="0dp" android:layout_height="50dp" android:layout_marginTop="0dp" android:minHeight="48dp" android:spinnerMode="dropdown" android:background="@drawable/pick_clear" android:paddingStart="0dp" android:paddingEnd="21dp" android:layout_weight="1" />
       </LinearLayout>
     </LinearLayout>
@@ -25,7 +25,7 @@
         <TextView android:id="@+id/tvTrangThaiNganSach" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/ns_trang_thai_chua_dat" android:textSize="14sp" android:textStyle="bold" />
       </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:hint="@string/nhap_han_muc" app:boxBackgroundMode="outline" app:boxBackgroundColor="@color/panel" app:boxStrokeColor="@color/primary" app:boxCornerRadiusTopStart="15dp" app:boxCornerRadiusTopEnd="15dp" app:boxCornerRadiusBottomStart="15dp" app:boxCornerRadiusBottomEnd="15dp">
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:hint="@string/required_nhap_han_muc" app:boxBackgroundMode="outline" app:boxBackgroundColor="@color/panel" app:boxStrokeColor="@color/primary" app:boxCornerRadiusTopStart="15dp" app:boxCornerRadiusTopEnd="15dp" app:boxCornerRadiusBottomStart="15dp" app:boxCornerRadiusBottomEnd="15dp">
       <com.google.android.material.textfield.TextInputEditText android:id="@+id/etHanMucNganSach" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLines="1" />
     </com.google.android.material.textfield.TextInputLayout>
     <com.google.android.material.button.MaterialButton android:id="@+id/btnLuuNganSach" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:enabled="false" android:text="@string/luu_ngan_sach" app:cornerRadius="15dp" android:textAllCaps="false" android:minHeight="56dp" android:textSize="15sp" android:elevation="0dp" />
